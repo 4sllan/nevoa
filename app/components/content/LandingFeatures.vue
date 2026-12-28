@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { t } = useI18n()
+const baseURL = useRuntimeConfig().app.baseURL
 
 const features = useTemplateRef<HTMLElement>('features')
 useLandingReveal(features)
@@ -43,7 +44,13 @@ useLandingReveal(features)
           </ul>
         </div>
         <div class="community-visual" aria-hidden="true" data-landing-reveal="art" style="--landing-reveal-delay: 120ms">
-          <LandingCommunityArt />
+          <img
+            :src="`${baseURL}screenshots/nevoa-projects.png`"
+            alt=""
+            width="1440"
+            height="900"
+            loading="lazy"
+          >
           <div class="activity-card">
             <span class="activity-symbol">+</span>
             <div>
@@ -107,7 +114,13 @@ useLandingReveal(features)
           </ul>
         </div>
         <div class="workspace-visual" aria-hidden="true" data-landing-reveal="art" style="--landing-reveal-delay: 120ms">
-          <LandingWorkspaceArt />
+          <img
+            :src="`${baseURL}screenshots/nevoa-organizations.png`"
+            alt=""
+            width="1440"
+            height="900"
+            loading="lazy"
+          >
         </div>
       </div>
     </section>
@@ -120,7 +133,7 @@ useLandingReveal(features)
   --feature-muted: #a1a0ab;
   overflow: clip;
   color: #f6f5f7;
-  background: var(--prosa-background);
+  background: var(--nevoa-background);
 }
 
 .feature-section { padding: 120px 32px; }
@@ -215,7 +228,7 @@ h2 {
 }
 
 .community-visual > :first-child { display: block; width: 100%; height: auto; border: 1px solid #ffffff1c; border-radius: 32px; }
-.workspace-visual > :first-child { display: block; width: 100%; height: auto; }
+.workspace-visual > :first-child { display: block; width: 100%; height: auto; border: 1px solid #ffffff1c; border-radius: 32px; }
 
 .activity-card {
   position: absolute;

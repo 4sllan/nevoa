@@ -48,7 +48,7 @@ Sugestões são bem-vindas! Use o template **Feature Request** e inclua:
 - Ideias de implementação (opcional)
 
 Para dúvidas e conversas abertas, prefira as
-[Discussions](https://github.com/4sllan/Prosa/discussions).
+[Discussions](https://github.com/4sllan/nevoa/discussions).
 
 ---
 
@@ -57,7 +57,7 @@ Para dúvidas e conversas abertas, prefira as
 Requisitos: **Node 24** e **pnpm 11**.
 
 ```bash
-git clone https://github.com/4sllan/Prosa.git
+git clone https://github.com/4sllan/nevoa.git
 cd Prosa
 pnpm install    # instala dependências (roda nuxi prepare)
 pnpm dev        # dev server em http://localhost:3000
@@ -150,7 +150,7 @@ Antes de abrir o PR, confirme que:
 ## 🔐 Vulnerabilidades de segurança
 
 **Não abra uma issue pública.** Reporte de forma privada via
-[GitHub Security Advisory](https://github.com/4sllan/Prosa/security/advisories/new).
+[GitHub Security Advisory](https://github.com/4sllan/nevoa/security/advisories/new).
 Veja a [política de segurança](SECURITY.md).
 
 ## ❤️ Comunidade

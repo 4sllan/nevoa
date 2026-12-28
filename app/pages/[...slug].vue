@@ -48,7 +48,7 @@ const localizedSurround = computed(() =>
 )
 
 useSeoMeta({
-  title: `${page.value.title} — Prosa`,
+  title: `${page.value.title} — Nevoa`,
   description: page.value.description
 })
 

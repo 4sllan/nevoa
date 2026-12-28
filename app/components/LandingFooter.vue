@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const { footer } = useAppConfig()
-const logoSrc = `${useRuntimeConfig().app.baseURL}logotipo-prosa.png`
+const logoSrc = `${useRuntimeConfig().app.baseURL}logotipo-nevoa.svg`
 </script>
 
 <template>
@@ -10,14 +10,15 @@ const logoSrc = `${useRuntimeConfig().app.baseURL}logotipo-prosa.png`
       <div class="footer-grid">
         <div class="footer-brand">
           <NuxtLinkLocale to="/" class="brand-link" :aria-label="t('footer.homeLabel')">
-            <img :src="logoSrc" alt="" width="91" height="36" loading="lazy" decoding="async">
+            <img :src="logoSrc" alt="" width="36" height="36" loading="lazy" decoding="async">
+            <span class="brand-name">Nevoa</span>
           </NuxtLinkLocale>
           <p>
             {{ t('footer.tagline') }}
           </p>
           <div class="footer-socials">
             <a
-              href="https://github.com/4sllan/Prosa"
+              href="https://github.com/4sllan/nevoa"
               target="_blank"
               rel="noopener noreferrer"
               :aria-label="t('footer.githubLabel')"
@@ -57,7 +58,7 @@ const logoSrc = `${useRuntimeConfig().app.baseURL}logotipo-prosa.png`
             <li><NuxtLinkLocale to="/releases">{{ t('footer.releaseNotes') }}</NuxtLinkLocale></li>
             <li>
               <a
-                href="https://github.com/4sllan/Prosa/issues"
+                href="https://github.com/4sllan/nevoa/issues"
                 target="_blank"
                 rel="noopener noreferrer"
               >{{ t('footer.support') }}<span class="sr-only"> {{ t('footer.newTab') }}</span></a>
@@ -84,11 +85,12 @@ const logoSrc = `${useRuntimeConfig().app.baseURL}logotipo-prosa.png`
 </template>
 
 <style scoped>
-.landing-footer { padding: 80px 32px 0; color: #a1a0ab; background: var(--prosa-background); }
+.landing-footer { padding: 80px 32px 0; color: #a1a0ab; background: var(--nevoa-background); }
 .footer-container { max-width: 1280px; margin-inline: auto; }
 .footer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 80px; padding-bottom: 80px; }
-.brand-link { display: inline-flex; align-items: center; border-radius: 6px; }
-.brand-link img { width: auto; height: 36px; }
+.brand-link { display: inline-flex; align-items: center; gap: 10px; border-radius: 6px; }
+.brand-link img { width: 36px; height: 36px; }
+.brand-name { color: #f5f3f7; font-size: 22px; font-weight: 700; letter-spacing: -.5px; }
 .footer-brand > p { max-width: 245px; margin: 24px 0 0; font-size: 14px; line-height: 1.75; }
 .footer-socials { display: flex; gap: 14px; margin-top: 24px; }
 .footer-socials a, .social-pending { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #ffffff12; border-radius: 50%; color: #a1a0ab; background: #ffffff03; }

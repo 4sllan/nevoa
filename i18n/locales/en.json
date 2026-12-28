@@ -2,46 +2,46 @@
   "landing": {
     "hero": {
       "badge": "Version {tag} available",
-      "titleLine": "Where conversation",
-      "titleAccent": "happens.",
-      "description": "Follow every Prosa update. Continuous improvements for a barrier-free community experience.",
+      "titleLine": "Every API.",
+      "titleAccent": "One place.",
+      "description": "Nevoa is the modern platform to develop, test and organize APIs. Requests, environments and projects shared with your team, in one place.",
       "intro": "Introduction"
     },
     "features": {
-      "badge": "Always evolving",
-      "titleA": "Every Prosa update,",
-      "titleB": "in one place",
-      "description": "Improvements, fixes and new possibilities for your conversations. See what changed in Prosa, straight from the source, with every new version.",
-      "item1Title": "One page per version",
-      "item1Text": "News and fixes with all the details.",
-      "item2Title": "Full history, connected",
-      "item2Text": "Compare versions and follow the evolution.",
+      "badge": "Built for devs",
+      "titleA": "Everything to create,",
+      "titleB": "test and organize",
+      "description": "Build requests with params, headers, body and authorization, inspect responses and organize every endpoint into projects. Nevoa keeps your API workflow in one place.",
+      "item1Title": "Complete requests",
+      "item1Text": "Params, headers, body, authorization and scripts in every request.",
+      "item2Title": ".nevoa packages",
+      "item2Text": "Export and import collections to take your projects anywhere.",
       "activityTop": "With every new version",
-      "activityBottom": "One more good update",
-      "updatesTitle": "Updating just got simpler",
-      "updatesDescription": "Everything that matters to keep up with your Prosa.",
-      "updates1Title": "Organized notes",
-      "updates1Text": "Improvements, fixes and contributors. Every change in its right place.",
-      "updates2Title": "Documentation always at hand",
-      "updates2Text": "Find the introduction, browse the versions and learn about every update.",
+      "activityBottom": "More features for your APIs",
+      "updatesTitle": "From request to the whole team",
+      "updatesDescription": "Organizations, shared projects and documentation — Nevoa scales from quick tests to your group's workflow.",
+      "updates1Title": "Organizations and sharing",
+      "updates1Text": "Create organizations, invite members and share projects with the people you work with.",
+      "updates2Title": "Markdown documentation",
+      "updates2Text": "Describe what each API does with free-form Markdown, saved alongside the project.",
       "updates3Title": "Downloads straight from the source",
-      "updates3Text": "Get the available installers for macOS, Windows and Linux from the official releases."
+      "updates3Text": "Get the installers for macOS, Windows and Linux from the official GitHub releases."
     },
     "cards": {
-      "title": "Everything you need to follow Prosa",
-      "description": "Every improvement has a story. Explore what's new, follow the versions and find everything straight from the source.",
-      "card1Title": "Always up to date",
-      "card1Text": "Notes arrive with every release published on GitHub. News, improvements and fixes — never miss a thing.",
-      "card2Title": "Complete history",
-      "card2Text": "One page for every version. Review the changes, compare releases and follow the path that brought us here.",
-      "card3Title": "Straight from the source",
-      "card3Text": "Access the official release on GitHub, with notes, available installers and all the update details."
+      "title": "Everything to build with Nevoa",
+      "description": "From the first request to the team's full workflow. Explore the features, follow the versions and download straight from the source.",
+      "card1Title": "Develop and test",
+      "card1Text": "Build requests with method, params, headers, body and authorization. Send and inspect the response right away.",
+      "card2Title": "Organize and share",
+      "card2Text": "Group requests into projects, describe each API in Markdown and share with your organization.",
+      "card3Title": "Always up to date",
+      "card3Text": "Follow the releases published on GitHub, with notes, improvements and the installers for every version."
     }
   },
   "footer": {
-    "homeLabel": "Prosa - Home",
-    "tagline": "Every conversation, a new possibility. Follow the news, discover the versions and be part of Prosa's evolution.",
-    "githubLabel": "Prosa on GitHub (opens in new tab)",
+    "homeLabel": "Nevoa - Home",
+    "tagline": "Develop, test and organize all your APIs in one place. Follow the news, discover the versions and be part of Nevoa's evolution.",
+    "githubLabel": "Nevoa on GitHub (opens in new tab)",
     "socialX": "X: coming soon",
     "socialLinkedin": "LinkedIn: coming soon",
     "comingSoon": "Coming soon",
@@ -61,7 +61,7 @@
     "terms": "Terms",
     "cookies": "Cookies",
     "rights": "All rights reserved.",
-    "madeWith": "Made with passion for good conversations."
+    "madeWith": "Made with passion for good APIs."
   },
   "downloads": {
     "for": {
@@ -76,20 +76,20 @@
   },
   "releases": {
     "pageTitle": "Releases",
-    "pageDescription": "Prosa version history.",
+    "pageDescription": "Nevoa version history.",
     "prerelease": "Pre-release",
     "empty": "No releases published yet.",
     "viewOnGithub": "View on GitHub",
     "editOnGithub": "Edit on GitHub",
     "publishedAt": "Published on {date}",
-    "seoNotes": "Prosa {tag} release notes.",
+    "seoNotes": "Nevoa {tag} release notes.",
     "notFound": "Release not found",
     "inThisVersion": "In this version"
   },
   "docs": {
     "notFound": "Page not found",
     "onThisPage": "On this page",
-    "githubTitle": "Prosa on GitHub",
+    "githubTitle": "Nevoa on GitHub",
     "links": {
       "star": "Star on GitHub",
       "report": "Report an issue",

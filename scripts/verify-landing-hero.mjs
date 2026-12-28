@@ -73,9 +73,9 @@ assert.equal(
 console.log('Release selection: 5 scenarios passed.')
 
 const assets = [
-  { name: 'Prosa.dmg', browser_download_url: 'https://example.invalid/mac' },
-  { name: 'Prosa.exe', browser_download_url: 'https://example.invalid/windows' },
-  { name: 'Prosa.AppImage', browser_download_url: 'https://example.invalid/linux' }
+  { name: 'Nevoa.dmg', browser_download_url: 'https://example.invalid/mac' },
+  { name: 'Nevoa.exe', browser_download_url: 'https://example.invalid/windows' },
+  { name: 'Nevoa.AppImage', browser_download_url: 'https://example.invalid/linux' }
 ]
 const scenarios = [
   { ua: 'Macintosh; Intel Mac OS X', label: 'Baixar para macOS', url: assets[0].browser_download_url },
@@ -86,11 +86,11 @@ const scenarios = [
   { ua: 'iPhone; CPU iPhone OS', label: 'Ver releases', url: '/releases', calls: 0 },
   {
     ua: 'Macintosh', fail: true, label: 'Baixar para macOS',
-    url: 'https://github.com/4sllan/Prosa/releases/latest'
+    url: 'https://github.com/4sllan/nevoa/releases/latest'
   },
   {
     ua: 'Windows NT', empty: true, label: 'Baixar para Windows',
-    url: 'https://github.com/4sllan/Prosa/releases/latest'
+    url: 'https://github.com/4sllan/nevoa/releases/latest'
   },
   {
     ua: 'Unknown', platform: 'macOS', label: 'Baixar para macOS',
@@ -112,7 +112,7 @@ for (const scenario of scenarios) {
     onMounted: callback => { mounted = callback },
     $fetch: async (url) => {
       calls++
-      assert.equal(url, 'https://api.github.com/repos/4sllan/Prosa/releases/latest')
+      assert.equal(url, 'https://api.github.com/repos/4sllan/nevoa/releases/latest')
       if (scenario.fail) throw new Error('Simulated offline')
       return { assets: scenario.empty ? [] : assets }
     }

@@ -16,19 +16,19 @@ function logoUrl(src?: string) {
       <img
         :src="logoUrl(header.logo.light || header.logo.dark)"
         :alt="header.logo.alt"
-        class="h-8 w-auto shrink-0 dark:hidden"
-        width="81"
+        class="size-8 shrink-0 dark:hidden"
+        width="32"
         height="32"
       >
       <img
         :src="logoUrl(header.logo.dark || header.logo.light)"
         :alt="header.logo.alt"
-        class="hidden h-8 w-auto shrink-0 dark:block"
-        width="81"
+        class="hidden size-8 shrink-0 dark:block"
+        width="32"
         height="32"
       >
     </template>
 
-    <span v-else>{{ header.title }}</span>
+    <span class="text-lg font-bold tracking-tight">{{ header.title }}</span>
   </div>
 </template>

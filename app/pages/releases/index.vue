@@ -12,7 +12,7 @@ const { data: pages } = await useAsyncData('releases-list', () =>
 const releases = computed(() => pages.value?.filter(page => page.tag))
 
 useSeoMeta({
-  title: `${t('releases.pageTitle')} — Prosa`,
+  title: `${t('releases.pageTitle')} — Nevoa`,
   description: t('releases.pageDescription')
 })
 </script>

@@ -8,7 +8,7 @@ export default defineNuxtConfig({
     defaultLocale: 'pt',
     strategy: 'prefix_except_default',
     detectBrowserLanguage: false,
-    baseUrl: 'https://4sllan.github.io/Prosa',
+    baseUrl: 'https://4sllan.github.io/nevoa',
     locales: [
       { code: 'pt', language: 'pt-BR', name: 'Português (Brasil)', file: 'pt.json' },
       { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },

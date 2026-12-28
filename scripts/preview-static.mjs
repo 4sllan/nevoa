@@ -4,7 +4,7 @@ import { createServer } from 'node:http'
 import { extname, isAbsolute, join, relative, resolve } from 'node:path'
 
 const root = resolve('.output/public')
-const basePath = process.env.PREVIEW_BASE_PATH || '/Prosa/'
+const basePath = process.env.PREVIEW_BASE_PATH || '/nevoa/'
 const port = Number(process.env.PORT || 3100)
 assert.ok(basePath.startsWith('/') && basePath.endsWith('/') && !basePath.includes('..'))
 assert.ok(Number.isInteger(port) && port > 0 && port <= 65535)

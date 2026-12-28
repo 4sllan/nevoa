@@ -1,8 +1,8 @@
-# Prosa
+# Nevoa
 
-Site do Prosa, com landing page, documentação e notas de versão, gerado com
+Site do Nevoa, com landing page, documentação e notas de versão, gerado com
 Nuxt 4 e publicado no GitHub Pages. As notas são alimentadas pelas
-**releases publicadas neste repositório** (`4sllan/Prosa`, espelho público de
+**releases publicadas neste repositório** (`4sllan/nevoa`, espelho público de
 releases do app).
 
 ## Como funciona
@@ -164,7 +164,7 @@ navegação normal continuam reprovando a suíte.
 Para gerar o site com o mesmo prefixo usado em produção:
 
 ```bash
-NUXT_APP_BASE_URL=/Prosa/ pnpm generate
+NUXT_APP_BASE_URL=/nevoa/ pnpm generate
 ```
 
 Para servir somente os arquivos gerados sob esse prefixo e executar a validação:
@@ -172,10 +172,10 @@ Para servir somente os arquivos gerados sob esse prefixo e executar a validaçã
 ```bash
 node scripts/preview-static.mjs
 # Em outro terminal:
-PREVIEW_URL=http://127.0.0.1:3100/Prosa/ node scripts/verify-landing-browser.mjs
+PREVIEW_URL=http://127.0.0.1:3100/nevoa/ node scripts/verify-landing-browser.mjs
 ```
 
-O preview estático local monta `.output/public` em `/Prosa/`, responde 404 para
+O preview estático local monta `.output/public` em `/nevoa/`, responde 404 para
 arquivos ausentes e não inicia um servidor SSR. `PORT` e `PREVIEW_BASE_PATH`
 permitem ajustar porta e ponto de montagem; o prefixo deve corresponder ao
 usado na geração.
@@ -193,5 +193,5 @@ GITHUB_EVENT_PATH=scripts/fixtures/release-event.json \
 O deploy é feito via GitHub Pages com source **"GitHub Actions"** (precisa
 estar habilitado em `Settings → Pages`). Todo push em `main` — incluindo os
 commits de conteúdo feitos pelo workflow de releases — dispara o build
-estático e a publicação. O site é servido sob o base path `/Prosa/`
+estático e a publicação. O site é servido sob o base path `/nevoa/`
 (`NUXT_APP_BASE_URL` definido no workflow de deploy).

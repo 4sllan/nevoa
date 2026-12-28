@@ -1,4 +1,4 @@
-const siteName = 'Prosa'
+const siteName = 'Nevoa'
 
 export default defineAppConfig({
   ui: {
@@ -19,9 +19,9 @@ export default defineAppConfig({
   header: {
     title: siteName,
     logo: {
-      light: '/logotipo-prosa.png',
-      dark: '/logotipo-prosa.png',
-      alt: 'Prosa'
+      light: '/logotipo-nevoa.svg',
+      dark: '/logotipo-nevoa.svg',
+      alt: 'Nevoa'
     },
     to: '/',
     search: true,
@@ -29,7 +29,7 @@ export default defineAppConfig({
     links: [
       {
         'icon': 'i-simple-icons-github',
-        'to': 'https://github.com/4sllan/Prosa',
+        'to': 'https://github.com/4sllan/nevoa',
         'target': '_blank',
         'aria-label': 'GitHub'
       }
@@ -41,7 +41,7 @@ export default defineAppConfig({
     links: [
       {
         'icon': 'i-simple-icons-github',
-        'to': 'https://github.com/4sllan/Prosa',
+        'to': 'https://github.com/4sllan/nevoa',
         'target': '_blank',
         'aria-label': 'footer.githubLabel'
       },
@@ -56,13 +56,13 @@ export default defineAppConfig({
         {
           icon: 'i-lucide-star',
           label: 'docs.links.star',
-          to: 'https://github.com/4sllan/Prosa',
+          to: 'https://github.com/4sllan/nevoa',
           target: '_blank'
         },
         {
           icon: 'i-lucide-git-pull-request-create',
           label: 'docs.links.report',
-          to: 'https://github.com/4sllan/Prosa/issues/new',
+          to: 'https://github.com/4sllan/nevoa/issues/new',
           target: '_blank'
         },
         {

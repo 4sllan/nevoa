@@ -15,14 +15,14 @@ const footerScript = await scriptFor('../app/components/LandingFooter.vue')
 const appScript = (await scriptFor('../app/app.vue'))
   .replace(/^\s*import\s.+?from\s+['"][^'"]+['"];?\s*$/gm, '')
 
-for (const baseURL of ['/', '/Prosa/']) {
+for (const baseURL of ['/', '/nevoa/']) {
   let head
   const globals = {
     useRuntimeConfig: () => ({ app: { baseURL } }),
     useAppConfig: () => ({
-      header: { logo: { light: '/logotipo-prosa.png', dark: '/logotipo-prosa.png' } },
+      header: { logo: { light: '/logotipo-nevoa.svg', dark: '/logotipo-nevoa.svg' } },
       footer: { credits: 'Test credits' },
-      seo: { siteName: 'Prosa' }
+      seo: { siteName: 'Nevoa' }
     }),
     useRoute: () => ({ path: '/' }),
     useI18n: () => ({ t: key => key, locale: { value: 'pt' } }),
@@ -40,12 +40,12 @@ for (const baseURL of ['/', '/Prosa/']) {
     provide: () => {}
   }
   const logoUrl = runInNewContext(`${logoScript}\nlogoUrl`, globals)
-  assert.equal(logoUrl('/logotipo-prosa.png'), `${baseURL}logotipo-prosa.png`)
+  assert.equal(logoUrl('/logotipo-nevoa.svg'), `${baseURL}logotipo-nevoa.svg`)
   assert.equal(logoUrl('https://example.invalid/logo.png'), 'https://example.invalid/logo.png')
   assert.equal(logoUrl('//example.invalid/logo.png'), '//example.invalid/logo.png')
   assert.equal(logoUrl(undefined), undefined)
   const footerLogo = runInNewContext(`${footerScript}\nlogoSrc`, globals)
-  assert.equal(footerLogo, `${baseURL}logotipo-prosa.png`)
+  assert.equal(footerLogo, `${baseURL}logotipo-nevoa.svg`)
   await runInNewContext(`(async () => {${appScript}})()`, globals)
   assert.equal(head.link.find(link => link.rel === 'icon').href, `${baseURL}favicon.ico`)
   console.log(`Assets ${baseURL}: header logo, footer logo and favicon paths passed.`)

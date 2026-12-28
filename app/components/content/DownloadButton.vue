@@ -37,7 +37,7 @@ const label = computed(() =>
 )
 const to = computed(() =>
   downloadUrl.value
-  || (platform.value ? 'https://github.com/4sllan/Prosa/releases/latest' : localePath('/releases'))
+  || (platform.value ? 'https://github.com/4sllan/nevoa/releases/latest' : localePath('/releases'))
 )
 const external = computed(() => to.value.startsWith('http'))
 
@@ -47,7 +47,7 @@ onMounted(async () => {
 
   try {
     const release = await $fetch<{ assets: ReleaseAsset[] }>(
-      'https://api.github.com/repos/4sllan/Prosa/releases/latest'
+      'https://api.github.com/repos/4sllan/nevoa/releases/latest'
     )
     for (const pattern of matchers[platform.value]) {
       const asset = release.assets?.find(a => pattern.test(a.name))

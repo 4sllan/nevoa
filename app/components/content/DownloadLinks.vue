@@ -43,7 +43,7 @@ function formatSize(bytes: number): string {
 onMounted(async () => {
   try {
     release.value = await $fetch<Release>(
-      'https://api.github.com/repos/4sllan/Prosa/releases/latest'
+      'https://api.github.com/repos/4sllan/nevoa/releases/latest'
     )
   } catch {
     failed.value = true
@@ -89,7 +89,7 @@ onMounted(async () => {
 
     <UButton
       v-else
-      :to="failed ? 'https://github.com/4sllan/Prosa/releases' : 'https://github.com/4sllan/Prosa/releases/latest'"
+      :to="failed ? 'https://github.com/4sllan/nevoa/releases' : 'https://github.com/4sllan/nevoa/releases/latest'"
       target="_blank"
       variant="outline"
       color="neutral"

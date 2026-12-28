@@ -57,7 +57,7 @@ useHead(() => ({
     ...(head.value.meta ?? [])
   ],
   link: [
-    { rel: 'icon', href: `${baseURL}favicon.ico` },
+    { rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` },
     ...(head.value.link ?? [])
   ],
   htmlAttrs: { ...(head.value.htmlAttrs ?? {}) }

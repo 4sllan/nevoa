@@ -12,7 +12,7 @@ const pagePath = path => `${basePath}${path.replace(/^\//, '')}`
 const lowerTargets = '.landing-features [data-landing-reveal], .landing-cards [data-landing-reveal]'
 const executable = process.env.CHROME_EXECUTABLE
   || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-const directory = await mkdtemp(join(tmpdir(), 'prosa-hero-browser-'))
+const directory = await mkdtemp(join(tmpdir(), 'nevoa-hero-browser-'))
 console.log(`Browser artifacts: ${directory}`)
 const browser = spawn(executable, [
   '--headless=new', '--no-first-run', '--no-default-browser-check',
@@ -29,9 +29,9 @@ const consoleErrors = []
 const resourceFailures = []
 let apiMode = 'success'
 const assets = [
-  { name: 'Prosa.dmg', browser_download_url: 'https://example.invalid/mac' },
-  { name: 'Prosa.exe', browser_download_url: 'https://example.invalid/windows' },
-  { name: 'Prosa.AppImage', browser_download_url: 'https://example.invalid/linux' }
+  { name: 'Nevoa.dmg', browser_download_url: 'https://example.invalid/mac' },
+  { name: 'Nevoa.exe', browser_download_url: 'https://example.invalid/windows' },
+  { name: 'Nevoa.AppImage', browser_download_url: 'https://example.invalid/linux' }
 ]
 
 function send(method, params = {}) {
@@ -179,7 +179,7 @@ try {
     if (event.method === 'Fetch.requestPaused') {
       const { requestId, request } = event.params
       try {
-        if (request.url === 'https://api.github.com/repos/4sllan/Prosa/releases/latest') {
+        if (request.url === 'https://api.github.com/repos/4sllan/nevoa/releases/latest') {
           if (apiMode === 'failure') {
             await send('Fetch.failRequest', { requestId, errorReason: 'InternetDisconnected' })
           } else {
@@ -402,12 +402,12 @@ try {
     assert.equal(lowerPage.footers, 1)
     assert.equal(lowerPage.oldCTA, false)
     assert.deepEqual(lowerPage.background, ['rgb(0, 0, 0)', 'rgb(0, 0, 0)'])
-    assert.equal(lowerPage.logo, pagePath('/logotipo-prosa.png'))
+    assert.equal(lowerPage.logo, pagePath('/logotipo-nevoa.svg'))
     assert.equal(lowerPage.pending.length, 8)
     assert.ok(lowerPage.pending.every(item => !item.interactive && item.announced))
     const destinations = new Set([
       ...['/', '/releases', '/download', '/introducao', '/en', '/es'].map(pagePath),
-      'https://github.com/4sllan/Prosa', 'https://github.com/4sllan/Prosa/issues'
+      'https://github.com/4sllan/nevoa', 'https://github.com/4sllan/nevoa/issues'
     ])
     assert.equal(lowerPage.links.length, 10)
     assert.ok(lowerPage.links.every(href => destinations.has(href)))
@@ -582,8 +582,8 @@ try {
     { ua: 'Mozilla/5.0 (Windows NT 10.0)', suffix: 'windows', label: 'Windows' },
     { ua: 'Mozilla/5.0 (X11; Linux x86_64)', suffix: 'linux', label: 'Linux' },
     { ua: 'Unknown', path: pagePath('/releases'), label: 'Ver releases' },
-    { ua: 'Macintosh', mode: 'failure', path: 'https://github.com/4sllan/Prosa/releases/latest', label: 'macOS' },
-    { ua: 'Windows NT', mode: 'empty', path: 'https://github.com/4sllan/Prosa/releases/latest', label: 'Windows' }
+    { ua: 'Macintosh', mode: 'failure', path: 'https://github.com/4sllan/nevoa/releases/latest', label: 'macOS' },
+    { ua: 'Windows NT', mode: 'empty', path: 'https://github.com/4sllan/nevoa/releases/latest', label: 'Windows' }
   ]) {
     apiMode = scenario.mode || 'success'
     await send('Network.setUserAgentOverride', { userAgent: scenario.ua })

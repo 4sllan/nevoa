@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const localePath = useLocalePath()
+const baseURL = useRuntimeConfig().app.baseURL
 
 const hero = useTemplateRef<HTMLElement>('hero')
 useLandingReveal(hero)
@@ -53,37 +54,24 @@ const latestRelease = computed(() => releases.value?.find(release =>
         </div>
       </div>
 
-      <div class="floating-message" aria-hidden="true" data-landing-reveal="art" style="--landing-reveal-delay: 240ms">
-        <span class="message-avatar">P</span>
-        <span class="message-line" />
-        <span class="message-line wide" />
-        <span class="message-line short" />
+      <div class="floating-request" aria-hidden="true" data-landing-reveal="art" style="--landing-reveal-delay: 240ms">
+        <span class="request-status">200</span>
+        <span class="request-line" />
+        <span class="request-line wide" />
+        <span class="request-line short" />
       </div>
 
-      <div class="chat-preview" aria-hidden="true" data-landing-reveal="art" style="--landing-reveal-delay: 240ms">
-        <div class="preview-toolbar">
-          <div class="window-controls">
-            <i /><i /><i />
-          </div>
-          <span class="toolbar-line" />
-        </div>
-        <div class="preview-body">
-          <div class="preview-sidebar">
-            <span class="sidebar-line" />
-            <span class="sidebar-line" />
-            <span class="sidebar-line selected" />
-            <span class="sidebar-line" />
-          </div>
-          <div class="preview-messages">
-            <div v-for="item in 3" :key="item" class="preview-message">
-              <span class="preview-avatar" />
-              <div class="preview-lines">
-                <span /><span /><span />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <img
+        class="app-preview"
+        :src="`${baseURL}screenshots/nevoa-requests.png`"
+        alt=""
+        width="1440"
+        height="900"
+        loading="lazy"
+        aria-hidden="true"
+        data-landing-reveal="art"
+        style="--landing-reveal-delay: 240ms"
+      >
     </div>
   </section>
 </template>
@@ -228,13 +216,13 @@ h1 span { color: var(--hero-accent); }
   outline-offset: 5px;
 }
 
-.floating-message {
+.floating-request {
   position: absolute;
   z-index: 1;
   top: 30px;
   right: 18%;
   display: grid;
-  grid-template-columns: 32px 1fr;
+  grid-template-columns: auto 1fr;
   align-items: center;
   gap: 10px;
   width: 193px;
@@ -245,71 +233,44 @@ h1 span { color: var(--hero-accent); }
   box-shadow: 0 16px 40px #0003;
 }
 
-.message-avatar {
+.request-status {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 2px solid #b08bdd;
-  border-radius: 50%;
-  color: #ece1ff;
-  background: linear-gradient(135deg, #9673b6, #30233f);
-  font-size: 13px;
+  min-width: 42px;
+  height: 28px;
+  padding-inline: 8px;
+  border: 1px solid #4ade8055;
+  border-radius: 8px;
+  color: #4ade80;
+  background: #4ade8014;
+  font-size: 12px;
   font-weight: 700;
+  font-family: ui-monospace, monospace;
 }
 
-.message-line {
+.request-line {
   width: 65%;
   height: 7px;
   border-radius: 8px;
   background: #ffffff30;
 }
 
-.message-line.wide { grid-column: 1 / -1; width: 100%; opacity: .5; }
-.message-line.short { grid-column: 1 / -1; width: 75%; opacity: .4; }
+.request-line.wide { grid-column: 1 / -1; width: 100%; opacity: .5; }
+.request-line.short { grid-column: 1 / -1; width: 75%; opacity: .4; }
 
-.chat-preview {
-  position: relative;
-  width: min(100%, 736px);
-  height: 365px;
-  margin: 80px auto -80px;
-  overflow: hidden;
+.app-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 80px auto -60px;
   border: 1px solid #ffffff1c;
+  border-bottom: none;
   border-radius: 26px 26px 0 0;
-  background: linear-gradient(140deg, #131315, #0c0c0f);
-  mask-image: linear-gradient(#000 45%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
 }
-
-.preview-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 60px;
-  padding-inline: 32px;
-  border-bottom: 1px solid #ffffff08;
-}
-
-.window-controls { display: flex; gap: 12px; }
-.window-controls i { width: 12px; height: 12px; border-radius: 50%; background: #8d3037; }
-.window-controls i:nth-child(2) { background: #8e720e; }
-.window-controls i:nth-child(3) { background: #1f7544; }
-.toolbar-line { width: 128px; height: 12px; border-radius: 8px; background: #ffffff0d; }
-.preview-body { display: grid; grid-template-columns: 30% 1fr; padding: 24px 32px; }
-.preview-sidebar { display: flex; flex-direction: column; gap: 16px; padding-right: 24px; border-right: 1px solid #ffffff08; }
-.sidebar-line { width: 100%; height: 16px; border-radius: 10px; background: #ffffff1a; }
-.sidebar-line:nth-child(2) { width: 84%; opacity: .6; }
-.sidebar-line.selected { border: 1px solid #a12cf150; background: #a12cf133; }
-.sidebar-line:last-child { width: 66%; opacity: .4; }
-.preview-messages { display: grid; gap: 24px; padding-left: 24px; }
-.preview-message { display: flex; gap: 16px; }
-.preview-avatar { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #ffffff1a; }
-.preview-lines { display: grid; flex: 1; gap: 8px; padding-top: 3px; }
-.preview-lines span { height: 12px; border-radius: 8px; background: #ffffff0e; }
-.preview-lines span:first-child { width: 25%; background: #ffffff30; }
-.preview-lines span:last-child { width: 67%; opacity: .7; }
 
 @media (max-width: 1023px) {
-  .floating-message { right: 4%; opacity: .45; }
+  .floating-request { right: 4%; opacity: .45; }
   .hero-copy { z-index: 2; }
   h1 { letter-spacing: -2.5px; }
 }
@@ -317,25 +278,13 @@ h1 span { color: var(--hero-accent); }
 @media (max-width: 600px) {
   .landing-hero { padding-inline: 16px; }
   .hero-stage { min-height: 730px; padding: 36px 16px 0; }
-  .floating-message { display: none; }
+  .floating-request { display: none; }
   .version-badge { padding-inline: 12px; font-size: 9px; letter-spacing: 1px; }
   h1 { margin-top: 30px; font-size: clamp(36px, 9.6vw, 56px); letter-spacing: -1.8px; }
   .hero-description { margin-top: 26px; font-size: 16px; }
   .hero-actions { gap: 12px; margin-top: 32px; }
   .hero-download, .hero-introduction { min-height: 52px; padding: 14px 24px; font-size: 15px; }
-  .chat-preview { height: 280px; margin-top: 56px; border-radius: 18px 18px 0 0; }
-  .preview-toolbar { height: 48px; padding-inline: 18px; }
-  .toolbar-line { width: 70px; }
-  .window-controls { gap: 7px; }
-  .window-controls i { width: 8px; height: 8px; }
-  .preview-body { padding: 20px 18px; }
-  .preview-sidebar { gap: 12px; padding-right: 14px; }
-  .sidebar-line { height: 12px; }
-  .preview-messages { padding-left: 14px; gap: 22px; }
-  .preview-message { gap: 10px; }
-  .preview-avatar { width: 26px; height: 26px; }
-  .preview-lines { gap: 6px; }
-  .preview-lines span { height: 8px; }
+  .app-preview { margin-top: 56px; border-radius: 18px 18px 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

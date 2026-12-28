@@ -35,7 +35,7 @@ const { data: surround } = await useAsyncData(
 )
 
 useSeoMeta({
-  title: `${page.value.title} — Prosa`,
+  title: `${page.value.title} — Nevoa`,
   description: page.value.tag
     ? t('releases.seoNotes', { tag: page.value.tag })
     : page.value.description

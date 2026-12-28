@@ -10,13 +10,13 @@
 
 :root {
   --ui-container: var(--container-8xl);
-  --prosa-background: #000;
+  --nevoa-background: #000;
 }
 
 :root,
 .light,
 .dark {
-  --ui-bg: var(--prosa-background);
+  --ui-bg: var(--nevoa-background);
   --ui-bg-muted: #09090b;
   --ui-bg-elevated: #1b191e;
   --ui-bg-accented: #27242c;

@@ -1,7 +1,7 @@
 ---
 seo:
-  title: Prosa - Onde a conversa acontece
-  description: Acompanhe todas as novidades, melhorias e correções do Prosa a cada release publicada.
+  title: Nevoa - Toda API. Um só lugar.
+  description: Desenvolva, teste e organize suas APIs com o Nevoa. Acompanhe novidades, melhorias e correções a cada release publicada.
 ---
 ::landing-hero
 ::
