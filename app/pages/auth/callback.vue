@@ -1,34 +1,33 @@
 <script setup lang="ts">
+import { applyActionCode } from 'firebase/auth'
+
 const { t } = useI18n()
 const localePath = useLocalePath()
 
 const status = ref<'loading' | 'confirmed' | 'expired'>('loading')
 
 onMounted(async () => {
-  const supabase = useSupabase()
-  if (!supabase) { status.value = 'expired'; return }
+  const { mode, oobCode } = useRoute().query
 
-  const url = new URL(window.location.href)
-  const type = url.searchParams.get('type')
-    || new URLSearchParams(url.hash.slice(1)).get('type')
-  const hasError = url.searchParams.has('error')
-    || new URLSearchParams(url.hash.slice(1)).has('error')
-
-  if (hasError) { status.value = 'expired'; return }
-
-  const code = url.searchParams.get('code')
-  if (code) {
-    const { error } = await supabase.auth.exchangeCodeForSession(code)
-    if (error) { status.value = 'expired'; return }
-  } else {
-    const { data: { session } } = await supabase.auth.getSession()
-    if (!session) { status.value = 'expired'; return }
-  }
-
-  if (type === 'recovery') {
-    await navigateTo(localePath('/redefinir-senha'), { replace: true })
+  if (mode === 'resetPassword' && oobCode) {
+    await navigateTo(
+      `${localePath('/redefinir-senha')}?oobCode=${encodeURIComponent(String(oobCode))}`,
+      { replace: true }
+    )
     return
   }
+
+  if (mode === 'verifyEmail' && oobCode) {
+    try {
+      await applyActionCode(useFirebaseAuth(), String(oobCode))
+      status.value = 'confirmed'
+    } catch {
+      status.value = 'expired'
+    }
+    return
+  }
+
+  // Chegada sem parametros: continueUrl pos-verificacao do handler hospedado.
   status.value = 'confirmed'
 })
 

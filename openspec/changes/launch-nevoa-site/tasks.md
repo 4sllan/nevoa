@@ -14,29 +14,29 @@
 - [x] 2.2 Atualizar `DownloadButton.vue`, `DownloadLinks.vue` e `content/*/2.download.md` para usar a origem do Nevoa; verificar que o botao detecta plataforma e o fallback leva a releases do Nevoa
 - [x] 2.3 Atualizar links restantes de marca (releases page, toc links, footer) em `app.config.ts`; verificar manualmente cada link
 
-## 3. Base de autenticacao Supabase
+## 3. Base de autenticacao Firebase
 
-- [x] 3.1 Adicionar `@supabase/supabase-js` como dependencia e rodar `pnpm install`; verificar import sem erro
-- [x] 3.2 Mapear `runtimeConfig.public.supabaseUrl`/`supabasePublishableKey` em `nuxt.config.ts` a partir das variaveis do `.env`; verificar valores acessiveis no cliente
-- [x] 3.3 Criar composable `useSupabase()` com `createClient` lazy; verificar instancia unica no client
+- [x] 3.1 Adicionar `firebase` como dependencia e rodar `pnpm install`; verificar import sem erro
+- [x] 3.2 Embutir a configuracao publica do projeto Firebase `nevoa-f40e4` no composable de auth; verificar valores acessiveis no cliente
+- [x] 3.3 Criar composable `useFirebaseAuth()` com `initializeApp`/`getAuth` lazy; verificar instancia unica no client
 - [x] 3.4 Adicionar tokens `--nv-*` do Design System do nevoa-app (subconjunto das telas de auth) em CSS escopado das telas de autenticacao; verificar nao vazamento de estilos para o restante do site
 
 ## 4. Telas de autenticacao
 
 - [x] 4.1 Criar componente compartilhado `AuthCard.vue` (anatomia do `Login.vue` do nevoa-app: titulo, subtitulo, campos, olho, gradiente primario, separador, provedores); verificar render desktop e 360px
-- [x] 4.2 Criar pagina `/inscricao` com email, senha, confirmacao, OAuth Google/Microsoft(`azure`)/GitHub e mensagem de confirmacao de e-mail; verificar cadastro real contra o projeto Supabase
+- [x] 4.2 Criar pagina `/inscricao` com email, senha, confirmacao, OAuth Google/Microsoft/GitHub e mensagem de confirmacao de e-mail; verificar cadastro real contra o projeto Firebase
 - [x] 4.3 Criar pagina `/recuperar-senha` com envio de e-mail de redefinicao e confirmacao neutra; verificar recebimento do e-mail
 - [x] 4.4 Criar pagina `/redefinir-senha` com nova senha + confirmacao dentro de sessao de recovery e estado de link expirado; verificar fluxo completo a partir do e-mail
 - [x] 4.5 Criar `/auth/callback` roteando retornos de confirmacao, recovery e OAuth para as telas corretas; verificar os tres fluxos de retorno
 - [x] 4.6 Adicionar link Inscrever-se no `AppHeader.vue`; adicionar links cruzados (inscricao ↔ recuperar-senha, voltar ao site); verificar navegacao
 - [x] 4.7 Adicionar traducoes das telas de auth em `i18n/locales/{pt,en,es}.json`; verificar as 3 locales renderizando completas
 
-## 5. Configuracao Supabase e validacao
+## 5. Configuracao Firebase e validacao
 
-- [ ] 5.1 Registrar no dashboard Supabase Site URL `https://4sllan.github.io/nevoa/` e Redirect URLs das rotas de callback/redefinicao (incluindo variantes de locale); verificar e-mails retornando ao site
-- [ ] 5.2 Habilitar provedores Google, Azure (Microsoft) e GitHub no Supabase; verificar cada botao da inscricao
+- [ ] 5.1 Autorizar o dominio `4sllan.github.io` no Firebase Authentication e apontar as action URLs/templates de e-mail (verificacao e redefinicao) para as rotas do site; verificar e-mails retornando ao site
+- [ ] 5.2 Habilitar provedores Google, Microsoft e GitHub no Firebase Authentication; verificar cada botao da inscricao
 - [ ] 5.3 Garantir `pnpm generate` servindo rotas de auth em hosting estatico (prerender ou fallback 404); verificar link de e-mail abrindo corretamente na build gerada
-- [ ] 5.4 Verificar que nenhum segredo esta no bundle: `rg -i "sb_secret|service_role" .output/public` retorna vazio
+- [ ] 5.4 Verificar que nenhum segredo esta no bundle: `rg -i "service_role|private_key" .output/public` retorna vazio
 
 ## 6. Arte do hero e limpeza
 

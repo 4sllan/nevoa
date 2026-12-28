@@ -9,8 +9,8 @@ O nevoa-app (repo privado, Electron) possui Design System proprio (`--nv-*`,
 escuro/violeta, variante clara, Roboto) e login aprovado em
 `app/components/Login.vue`, copiado como referencia para
 `openspec/changes/redesign-login` deste repo — a ser removido apos o design
-ficar pronto. Auth do site sera Supabase com chave publishable apenas; o app
-ainda usa Firebase e migra depois.
+ficar pronto. Auth do site usa o mesmo projeto Firebase do nevoa-app (`nevoa-f40e4`),
+somente com configuracao publica no cliente.
 
 ## Goals / Non-Goals
 
@@ -36,15 +36,14 @@ ainda usa Firebase e migra depois.
 
 ## Decisions
 
-### Cliente Supabase via `@supabase/supabase-js` + `runtimeConfig.public`
+### Cliente Firebase via SDK `firebase` + `useFirebaseAuth()`
 
-Criar `useSupabase()` composable inicializando `createClient` com
-`runtimeConfig.public.supabaseUrl` / `supabasePublishableKey`, mapeados de
-`NUXT_PUBLIC_SUPABASE_URL`/`NUXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` no
-`nuxt.config.ts` (com fallback lendo `SUPABASE_URL`/`SUPABASE_PUBLISHABLE_KEY`
-do `.env` em dev). Alternativa considerada: `@nuxtjs/supabase` — modulo faz
-mais do que o necessario (middleware, cookies SSR) e pressupoe servidor;
-o site e estatico, entao o cliente oficial direto e suficiente e mais leve.
+Composable `useFirebaseAuth()` inicializa `initializeApp`/`getAuth` de forma
+lazy com a configuracao publica do projeto `nevoa-f40e4` (a mesma do
+nevoa-app, embutida no codigo — configuracao Firebase e publica por desenho).
+Supabase foi considerado antes, mas o plano gratuito limita o envio de
+e-mails e o app ja roda Firebase; usar o mesmo projeto evita migracao e
+mantem uma unica base de contas.
 
 ### Rotas + callback
 
@@ -54,11 +53,11 @@ O site nao tem login (permanece no nevoa-app); as rotas de auth sao:
 - `/recuperar-senha` (solicitar e-mail de redefinicao).
 - `/redefinir-senha` (definir nova senha, acessada pelo link do e-mail com
   sessao de recovery).
-- `/auth/callback`: ponto unico de retorno de OAuth e de e-mails; detecta o
-  tipo de fluxo (signup confirm, recovery, oauth) e encaminha para a tela
-  certa. Redirect URLs do Supabase cobrem essas rotas por locale quando
-  aplicavel (`/auth/callback`, `/en/auth/callback`, `/es/auth/callback`,
-  `/redefinir-senha`).
+- `/auth/callback`: ponto unico de retorno de e-mails do Firebase;
+  le `mode`/`oobCode` (verifyEmail -> `applyActionCode`, resetPassword ->
+  redireciona para `/redefinir-senha` com o codigo) e tambem serve de
+  continueUrl pos-handler hospedado. OAuth usa `signInWithPopup` na propria
+  inscricao. O console Firebase cobre dominio autorizado e action URLs.
 
 ### Tokens `--nv-*` escopados nas telas de auth
 
@@ -79,9 +78,9 @@ borda sutil.
 ### Provedores OAuth na inscricao
 
 Manter Google, Microsoft e GitHub com os mesmos icones/ordem do nevoa-app na
-tela de inscricao, chamando `signInWithOAuth` do Supabase. Microsoft mapeia
-para o provedor `azure` do Supabase. Configuracao de cada provedor fica como
-tarefa de dashboard, nao de codigo.
+tela de inscricao, chamando `signInWithPopup` com `GoogleAuthProvider`,
+`OAuthProvider('microsoft.com')` e `GithubAuthProvider`. Configuracao de
+cada provedor fica como tarefa do console Firebase, nao de codigo.
 
 ### Rebranding por configuracao, nao por refactor
 
@@ -102,11 +101,11 @@ a imagem final nao e gerada/aprovada, o hero usa arte CSS equivalente.
 
 ## Risks / Trade-offs
 
-- Redirect URLs do Supabase esquecidas → e-mails de confirmacao/recovery e
-  OAuth quebram. → Mitigar com checklist de dashboard no `tasks.md` e
+- Action URLs/dominio autorizado do Firebase esquecidos → e-mails de
+  confirmacao/recovery e OAuth quebram. → Mitigar com checklist de dashboard no `tasks.md` e
   documentacao no README/design.
-- Segredo colado em `.env.example` (ja ocorreu) → secret precisa ser
-  rotacionada e nunca versionada. → `.env.example` mantem apenas as duas
+- Config do Firebase e publica por desenho; segredos server-side nunca
+  entram no site estatico. → `.env.example` mantem apenas as duas
   variaveis publicas vazias.
 - Divergencia entre layout do site e do app conforme o app evolui → aceito:
   o site replica o estado aprovado atual; evolucoes futuras seguem novas
@@ -122,7 +121,7 @@ a imagem final nao e gerada/aprovada, o hero usa arte CSS equivalente.
 
 1. Rebranding + downloads (independente de auth; pode subir primeiro).
 2. Dependencia `@supabase/supabase-js`, composable, rotas e traducoes.
-3. Configurar dashboard Supabase (Site URL, Redirect URLs, provedores).
+3. Configurar console Firebase (dominio autorizado, action URLs, provedores).
 4. Gerar/aprovar imagem do hero e logotipo; trocar assets.
 5. Remover `openspec/changes/redesign-login` ao final (referencia ja
    absorvida por `design/` desta change).

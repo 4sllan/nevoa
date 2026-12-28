@@ -3,8 +3,8 @@
 ## Purpose
 
 Fornecer as telas publicas de autenticacao do site do Nevoa — inscricao e
-recuperacao/redefinicao de senha — usando Supabase Auth e a identidade visual
-aprovada do nevoa-app, para que o visitante crie sua conta e recupere acesso
+recuperacao/redefinicao de senha — usando Firebase Auth (mesmo projeto `nevoa-f40e4` do nevoa-app) e a
+identidade visual aprovada do nevoa-app, para que o visitante crie sua conta e recupere acesso
 pelo site estatico. O login permanece no nevoa-app.
 
 ## ADDED Requirements
@@ -34,7 +34,7 @@ com borda fina, botao primario em gradiente e separador de provedores.
 
 ### Requirement: Inscricao com email e senha
 
-A pagina de inscricao SHALL criar conta no Supabase Auth com email e senha,
+A pagina de inscricao SHALL criar conta no Firebase Auth com email e senha,
 exigindo confirmacao de senha compativel, revelar/ocultar senha e informando
 ao visitante o proximo passo de confirmacao por e-mail quando aplicavel.
 
@@ -43,56 +43,55 @@ ao visitante o proximo passo de confirmacao por e-mail quando aplicavel.
 - **WHEN** o visitante envia um cadastro valido e o projeto exige confirmacao
 - **THEN** o site informa que um e-mail de confirmacao foi enviado
 - **AND** o link do e-mail retorna para a rota de confirmacao do site
-  configurada no Supabase
+  configurada no Firebase
 
 #### Scenario: Senhas divergentes
 
 - **WHEN** senha e confirmacao de senha nao coincidem
-- **THEN** o site exibe erro de validacao local sem chamar o Supabase
+- **THEN** o site exibe erro de validacao local sem chamar o Firebase
 
-#### Scenario: Cadastro rejeitado pelo Supabase
+#### Scenario: Cadastro rejeitado pelo Firebase
 
-- **WHEN** o Supabase Auth rejeita o cadastro (e-mail ja usado, senha fraca)
+- **WHEN** o Firebase Auth rejeita o cadastro (e-mail ja usado, senha fraca)
 - **THEN** o site exibe a mensagem de erro correspondente traduzida
 - **AND** os campos mantem os valores digitados, sem recarga de pagina
 
 ### Requirement: Recuperacao e redefinicao de senha
 
-A pagina de recuperacao SHALL enviar e-mail de redefinicao via Supabase Auth
+A pagina de recuperacao SHALL enviar e-mail de redefinicao via Firebase Auth
 e a rota de redefinicao SHALL permitir definir uma nova senha a partir do link
-recebido, dentro da sessao de recuperacao valida.
+recebido, a partir do codigo de acao (`oobCode`) valido do link.
 
 #### Scenario: Solicitar redefinicao
 
 - **WHEN** o visitante informa um e-mail na pagina de recuperacao
-- **THEN** o Supabase envia o e-mail de redefinicao para a rota configurada
+- **THEN** o Firebase envia o e-mail de redefinicao para a rota configurada
 - **AND** o site confirma o envio sem revelar se a conta existe
 
 #### Scenario: Definir nova senha
 
-- **WHEN** o visitante chega pelo link de recuperacao com sessao valida
+- **WHEN** o visitante chega pelo link de recuperacao com `oobCode` valido
 - **THEN** o site apresenta campos de nova senha e confirmacao
-- **AND** ao enviar, a senha e atualizada no Supabase e o visitante recebe
+- **AND** ao enviar, a senha e atualizada no Firebase e o visitante recebe
   confirmacao orientando a voltar ao aplicativo
 
 #### Scenario: Link de recuperacao invalido ou expirado
 
-- **WHEN** o visitante abre a rota de redefinicao sem sessao de recuperacao
-  valida
+- **WHEN** o visitante abre a rota de redefinicao sem `oobCode` valido
 - **THEN** o site informa que o link expirou e oferece retorno a pagina de
   recuperacao para solicitar um novo
 
 ### Requirement: Provedores OAuth na inscricao
 
 A tela de inscricao SHALL oferecer cadastro pelos provedores Google, Microsoft
-e GitHub via Supabase Auth, com os mesmos botoes e icones do layout do
+e GitHub via Firebase Auth, com os mesmos botoes e icones do layout do
 nevoa-app, retornando ao site apos o fluxo do provedor.
 
 #### Scenario: Inscrever-se com provedor
 
 - **WHEN** o visitante aciona Google, Microsoft ou GitHub na inscricao
-- **THEN** o fluxo OAuth do Supabase inicia e o retorno e direcionado para a
-  rota de callback do site
+- **THEN** o fluxo OAuth do Firebase inicia (popup/redirect) e o retorno e
+  direcionado para a rota de callback do site
 - **AND** os icones e a ordem dos provedores seguem o layout do nevoa-app
 
 ### Requirement: Navegacao para as telas de autenticacao
@@ -114,10 +113,11 @@ nevoa-app.
 
 ### Requirement: Configuracao publica e segredos
 
-O site SHALL usar apenas `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` expostos
-via configuracao publica de runtime, e SHALL NOT embutir `SUPABASE_SECRET_KEY`
-ou qualquer credencial server-side. As Redirect URLs SHALL estar registradas
-no projeto Supabase para as rotas de confirmacao, redefinicao e OAuth.
+O site SHALL usar apenas a configuracao publica do Firebase (apiKey,
+authDomain, projectId e demais campos publicos), e SHALL NOT embutir qualquer
+credencial server-side. O dominio `4sllan.github.io` SHALL estar autorizado no
+Firebase Authentication e as action URLs de e-mail SHALL apontar para as rotas
+de confirmacao e redefinicao do site.
 
 #### Scenario: Inspecionar bundle publicado
 
@@ -125,7 +125,7 @@ no projeto Supabase para as rotas de confirmacao, redefinicao e OAuth.
 - **THEN** nenhum segredo server-side esta presente no bundle ou em
   `public/`
 - **AND** as rotas de retorno de e-mail e OAuth estao cobertas pelas
-  Redirect URLs configuradas no Supabase
+  action URLs e dominios autorizados configurados no Firebase
 
 ### Requirement: Localizacao das telas
 

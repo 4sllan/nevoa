@@ -1,6 +1,14 @@
 <script setup lang="ts">
+import {
+  createUserWithEmailAndPassword,
+  sendEmailVerification,
+  signInWithPopup,
+  GoogleAuthProvider,
+  GithubAuthProvider,
+  OAuthProvider
+} from 'firebase/auth'
+
 const { t } = useI18n()
-const localePath = useLocalePath()
 const { app } = useRuntimeConfig()
 
 const callbackUrl = () =>
@@ -13,7 +21,7 @@ const hidePassword = ref(false)
 const hideConfirm = ref(false)
 const errors = reactive({ email: '', password: '', confirm: '' })
 const sending = ref(false)
-const sent = ref(false)
+const state = ref<'form' | 'sent' | 'done'>('form')
 const errorBanner = ref('')
 
 const MIN_PASSWORD = 6
@@ -37,29 +45,32 @@ function validate(field: 'email' | 'password' | 'confirm') {
 async function submit() {
   validate('email'); validate('password'); validate('confirm')
   if (errors.email || errors.password || errors.confirm || sending.value) return
-  const supabase = useSupabase()
-  if (!supabase) { errorBanner.value = 'auth.errors.generic'; return }
 
   sending.value = true
   errorBanner.value = ''
-  const { error } = await supabase.auth.signUp({
-    email: email.value.trim(),
-    password: password.value,
-    options: { emailRedirectTo: callbackUrl() }
-  })
+  try {
+    const auth = useFirebaseAuth()
+    const credential = await createUserWithEmailAndPassword(auth, email.value.trim(), password.value)
+    await sendEmailVerification(credential.user, { url: callbackUrl() })
+    state.value = 'sent'
+  } catch {
+    errorBanner.value = 'auth.errors.generic'
+  }
   sending.value = false
-  if (error) { errorBanner.value = 'auth.errors.generic'; return }
-  sent.value = true
 }
 
 async function oauth(provider: 'google' | 'azure' | 'github') {
-  const supabase = useSupabase()
-  if (!supabase) { errorBanner.value = 'auth.errors.generic'; return }
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider,
-    options: { redirectTo: callbackUrl() }
-  })
-  if (error) errorBanner.value = 'auth.errors.generic'
+  const providers = {
+    google: new GoogleAuthProvider(),
+    azure: new OAuthProvider('microsoft.com'),
+    github: new GithubAuthProvider()
+  }
+  try {
+    await signInWithPopup(useFirebaseAuth(), providers[provider])
+    state.value = 'done'
+  } catch {
+    errorBanner.value = 'auth.errors.generic'
+  }
 }
 
 useSeoMeta({ title: t('auth.signupTitle') })
@@ -70,7 +81,7 @@ useSeoMeta({ title: t('auth.signupTitle') })
     <div class="nv-auth-page">
       <div class="nv-auth-content">
         <AuthCard
-          v-if="!sent"
+          v-if="state === 'form'"
           :title="t('auth.signupTitle')"
           :subtitle="t('auth.signupSubtitle')"
           providers
@@ -184,9 +195,21 @@ useSeoMeta({ title: t('auth.signupTitle') })
         </AuthCard>
 
         <AuthCard
-          v-else
+          v-else-if="state === 'sent'"
           :title="t('auth.signupSuccessTitle')"
           :subtitle="t('auth.signupSuccessText', { email })"
+        >
+          <template #footer>
+            <NuxtLinkLocale to="/" class="nv-login-link">
+              {{ t('auth.backToSite') }}
+            </NuxtLinkLocale>
+          </template>
+        </AuthCard>
+
+        <AuthCard
+          v-else
+          :title="t('auth.confirmTitle')"
+          :subtitle="t('auth.confirmText')"
         >
           <template #footer>
             <NuxtLinkLocale to="/" class="nv-login-link">

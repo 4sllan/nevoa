@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { verifyPasswordResetCode, confirmPasswordReset } from 'firebase/auth'
+
 const { t } = useI18n()
 
 const password = ref('')
@@ -9,14 +11,19 @@ const errors = reactive({ password: '', confirm: '' })
 const status = ref<'loading' | 'form' | 'expired' | 'done'>('loading')
 const errorBanner = ref('')
 const sending = ref(false)
+const oobCode = ref('')
 
 const MIN_PASSWORD = 6
 
 onMounted(async () => {
-  const supabase = useSupabase()
-  if (!supabase) { status.value = 'expired'; return }
-  const { data: { session } } = await supabase.auth.getSession()
-  status.value = session ? 'form' : 'expired'
+  oobCode.value = String(useRoute().query.oobCode || '')
+  if (!oobCode.value) { status.value = 'expired'; return }
+  try {
+    await verifyPasswordResetCode(useFirebaseAuth(), oobCode.value)
+    status.value = 'form'
+  } catch {
+    status.value = 'expired'
+  }
 })
 
 function validate(field: 'password' | 'confirm') {
@@ -33,15 +40,16 @@ function validate(field: 'password' | 'confirm') {
 async function submit() {
   validate('password'); validate('confirm')
   if (errors.password || errors.confirm || sending.value) return
-  const supabase = useSupabase()
-  if (!supabase) { errorBanner.value = 'auth.errors.generic'; return }
 
   sending.value = true
   errorBanner.value = ''
-  const { error } = await supabase.auth.updateUser({ password: password.value })
+  try {
+    await confirmPasswordReset(useFirebaseAuth(), oobCode.value, password.value)
+    status.value = 'done'
+  } catch {
+    errorBanner.value = 'auth.errors.generic'
+  }
   sending.value = false
-  if (error) { errorBanner.value = 'auth.errors.generic'; return }
-  status.value = 'done'
 }
 
 useSeoMeta({ title: t('auth.resetTitle') })

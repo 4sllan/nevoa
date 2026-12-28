@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { sendPasswordResetEmail } from 'firebase/auth'
+
 const { t } = useI18n()
 const { app } = useRuntimeConfig()
 
@@ -16,15 +18,16 @@ function validate() {
 async function submit() {
   validate()
   if (error.value || sending.value) return
-  const supabase = useSupabase()
-  if (!supabase) return
 
   sending.value = true
-  await supabase.auth.resetPasswordForEmail(email.value.trim(), {
-    redirectTo: `${window.location.origin}${app.baseURL}redefinir-senha`
-  })
+  try {
+    await sendPasswordResetEmail(useFirebaseAuth(), email.value.trim(), {
+      url: `${window.location.origin}${app.baseURL}redefinir-senha`
+    })
+  } catch {
+    // confirmacao neutra: nao revela se o e-mail existe
+  }
   sending.value = false
-  // confirmacao neutra: nao revela se o e-mail existe
   sent.value = true
 }
 
