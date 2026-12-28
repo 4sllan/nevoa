@@ -23,13 +23,13 @@
 
 ## 4. Telas de autenticacao
 
-- [ ] 4.1 Criar componente compartilhado `AuthCard.vue` (anatomia do `Login.vue` do nevoa-app: titulo, subtitulo, campos, olho, gradiente primario, separador, provedores); verificar render desktop e 360px
-- [ ] 4.2 Criar pagina `/inscricao` com email, senha, confirmacao, OAuth Google/Microsoft(`azure`)/GitHub e mensagem de confirmacao de e-mail; verificar cadastro real contra o projeto Supabase
-- [ ] 4.3 Criar pagina `/recuperar-senha` com envio de e-mail de redefinicao e confirmacao neutra; verificar recebimento do e-mail
-- [ ] 4.4 Criar pagina `/redefinir-senha` com nova senha + confirmacao dentro de sessao de recovery e estado de link expirado; verificar fluxo completo a partir do e-mail
-- [ ] 4.5 Criar `/auth/callback` roteando retornos de confirmacao, recovery e OAuth para as telas corretas; verificar os tres fluxos de retorno
-- [ ] 4.6 Adicionar link Inscrever-se no `AppHeader.vue`; adicionar links cruzados (inscricao ↔ recuperar-senha, voltar ao site); verificar navegacao
-- [ ] 4.7 Adicionar traducoes das telas de auth em `i18n/locales/{pt,en,es}.json`; verificar as 3 locales renderizando completas
+- [x] 4.1 Criar componente compartilhado `AuthCard.vue` (anatomia do `Login.vue` do nevoa-app: titulo, subtitulo, campos, olho, gradiente primario, separador, provedores); verificar render desktop e 360px
+- [x] 4.2 Criar pagina `/inscricao` com email, senha, confirmacao, OAuth Google/Microsoft(`azure`)/GitHub e mensagem de confirmacao de e-mail; verificar cadastro real contra o projeto Supabase
+- [x] 4.3 Criar pagina `/recuperar-senha` com envio de e-mail de redefinicao e confirmacao neutra; verificar recebimento do e-mail
+- [x] 4.4 Criar pagina `/redefinir-senha` com nova senha + confirmacao dentro de sessao de recovery e estado de link expirado; verificar fluxo completo a partir do e-mail
+- [x] 4.5 Criar `/auth/callback` roteando retornos de confirmacao, recovery e OAuth para as telas corretas; verificar os tres fluxos de retorno
+- [x] 4.6 Adicionar link Inscrever-se no `AppHeader.vue`; adicionar links cruzados (inscricao ↔ recuperar-senha, voltar ao site); verificar navegacao
+- [x] 4.7 Adicionar traducoes das telas de auth em `i18n/locales/{pt,en,es}.json`; verificar as 3 locales renderizando completas
 
 ## 5. Configuracao Supabase e validacao
 
