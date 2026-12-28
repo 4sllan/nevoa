@@ -85,6 +85,34 @@ O site é servido em três idiomas com `@nuxtjs/i18n` e estratégia
   e, para um idioma novo, registrar o locale em `nuxt.config.ts` e as
   coleções em `content.config.ts`.
 
+## Spec-Driven Development
+
+O projeto utiliza o OpenSpec oficial, instalado como dependência de desenvolvimento.
+Consulte o [guia do projeto](openspec/README.md) para o fluxo completo.
+
+No chat do Devin:
+
+```text
+/openspec-explore quero investigar uma melhoria
+/openspec-propose descreva a mudança desejada
+/openspec-apply-change nome-da-mudanca
+/openspec-archive-change nome-da-mudanca
+```
+
+Revise a proposta antes de solicitar a implementação.
+
+No terminal:
+
+```bash
+pnpm exec openspec list
+pnpm exec openspec list --specs
+pnpm exec openspec status --all
+pnpm exec openspec show <nome>
+pnpm exec openspec validate --all
+pnpm exec openspec doctor
+pnpm exec openspec update
+```
+
 ## Stack
 
 - [Nuxt 4](https://nuxt.com) + Vue 3
