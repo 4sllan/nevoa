@@ -3,3 +3,6 @@ allowBuilds:
   vue-demi: true
   '@firebase/util': true
   protobufjs: true
+permissions:
+  vue-router:
+    skills: true
