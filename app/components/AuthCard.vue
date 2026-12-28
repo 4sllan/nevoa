@@ -3,9 +3,11 @@ const props = withDefaults(defineProps<{
   title: string
   subtitle?: string
   providers?: boolean
+  appLink?: string
 }>(), {
   subtitle: '',
-  providers: false
+  providers: false,
+  appLink: ''
 })
 
 const emit = defineEmits<{
@@ -79,6 +81,12 @@ const { t } = useI18n()
           </button>
         </div>
       </template>
+
+      <div v-if="props.appLink" class="nv-login-actions nv-login-app">
+        <a :href="props.appLink" class="nv-login-button nv-login-primary">
+          {{ t('auth.openApp') }}
+        </a>
+      </div>
 
       <div v-if="$slots.footer" class="nv-login-foot">
         <slot name="footer" />
@@ -203,6 +211,14 @@ const { t } = useI18n()
 .nv-login-foot {
   margin-top: var(--nv-space-6);
   text-align: center;
+}
+
+.nv-login-app {
+  margin-top: var(--nv-space-4);
+}
+
+.nv-login-app .nv-login-button {
+  text-decoration: none;
 }
 
 @media (max-width: 639px) {

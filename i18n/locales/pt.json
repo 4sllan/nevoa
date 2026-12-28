@@ -43,7 +43,10 @@
       "passwordMin": "A senha deve ter pelo menos {min} caracteres",
       "passwordMismatch": "As senhas não coincidem",
       "generic": "Não foi possível concluir. Tente novamente."
-    }
+    },
+    "doneTitle": "Pronto!",
+    "doneText": "Tudo certo. Abra o app Nevoa para entrar.",
+    "openApp": "Voltar ao app"
   },
   "landing": {
     "hero": {

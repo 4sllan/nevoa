@@ -198,6 +198,7 @@ useSeoMeta({ title: t('auth.signupTitle') })
           v-else-if="state === 'sent'"
           :title="t('auth.signupSuccessTitle')"
           :subtitle="t('auth.signupSuccessText', { email })"
+          app-link="nevoa://auth/signup"
         >
           <template #footer>
             <NuxtLinkLocale to="/" class="nv-login-link">
@@ -210,6 +211,7 @@ useSeoMeta({ title: t('auth.signupTitle') })
           v-else
           :title="t('auth.confirmTitle')"
           :subtitle="t('auth.confirmText')"
+          app-link="nevoa://auth/signup"
         >
           <template #footer>
             <NuxtLinkLocale to="/" class="nv-login-link">

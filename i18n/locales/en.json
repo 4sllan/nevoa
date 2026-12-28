@@ -43,7 +43,10 @@
       "passwordMin": "Password must be at least {min} characters",
       "passwordMismatch": "Passwords don't match",
       "generic": "Could not complete. Please try again."
-    }
+    },
+    "doneTitle": "Done!",
+    "doneText": "All set. Open the Nevoa app to sign in.",
+    "openApp": "Back to the app"
   },
   "landing": {
     "hero": {

@@ -5,6 +5,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 
 const status = ref<'loading' | 'confirmed' | 'expired'>('loading')
+const generic = ref(false)
 
 onMounted(async () => {
   const { mode, oobCode } = useRoute().query
@@ -28,6 +29,7 @@ onMounted(async () => {
   }
 
   // Chegada sem parametros: continueUrl pos-verificacao do handler hospedado.
+  generic.value = true
   status.value = 'confirmed'
 })
 
@@ -58,8 +60,8 @@ useSeoMeta({ title: t('auth.signupTitle') })
 
         <AuthCard
           v-else
-          :title="t('auth.confirmTitle')"
-          :subtitle="t('auth.confirmText')"
+          :title="generic ? t('auth.doneTitle') : t('auth.confirmTitle')"
+          :subtitle="generic ? t('auth.doneText') : t('auth.confirmText')"
         >
           <template #footer>
             <NuxtLinkLocale to="/" class="nv-login-link">

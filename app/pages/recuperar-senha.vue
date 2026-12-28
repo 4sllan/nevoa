@@ -22,7 +22,7 @@ async function submit() {
   sending.value = true
   try {
     await sendPasswordResetEmail(useFirebaseAuth(), email.value.trim(), {
-      url: `${window.location.origin}${app.baseURL}redefinir-senha`
+      url: `${window.location.origin}${app.baseURL}auth/callback`
     })
   } catch {
     // confirmacao neutra: nao revela se o e-mail existe
