@@ -16,6 +16,16 @@ const computed = getter => ({ get value() { return getter() } })
 const ref = value => ({ value })
 const heroPath = '../app/components/content/LandingHero.vue'
 const downloadPath = '../app/components/content/DownloadButton.vue'
+const composablePath = '../app/composables/useNevoaRelease.ts'
+
+// Loads the real composable in a vm so scenarios exercise the actual
+// platform detection and asset matching, not a copy of it.
+async function releaseHelpers(globals) {
+  const source = await readFile(new URL(composablePath, import.meta.url), 'utf8')
+  const code = stripTypeScriptTypes(source).replaceAll('export ', '')
+  const names = 'detectNevoaPlatform, findNevoaAsset, fetchNevoaLatestRelease, useNevoaRelease, NEVOA_RELEASES_URL, NEVOA_LATEST_RELEASE_URL, NEVOA_LATEST_RELEASE_API, NEVOA_PLATFORM_MATCHERS'
+  return runInNewContext(`(() => {${code}\nreturn { ${names} }})()`, globals)
+}
 
 const messages = JSON.parse(
   await readFile(new URL('../i18n/locales/pt.json', import.meta.url), 'utf8')
@@ -31,6 +41,7 @@ async function selectRelease(records) {
   const globals = {
     useTemplateRef: () => ref(null),
     useLandingReveal: () => {},
+    useRuntimeConfig: () => ({ app: { baseURL: '/' } }),
     ...i18nGlobals,
     computed,
     useAsyncData: async (_key, query) => ({ data: ref(await query()) }),
@@ -101,21 +112,23 @@ const scenarios = [
 for (const scenario of scenarios) {
   let mounted
   let calls = 0
+  const $fetch = async (url) => {
+    calls++
+    assert.equal(url, 'https://api.github.com/repos/4sllan/nevoa/releases/latest')
+    if (scenario.fail) throw new Error('Simulated offline')
+    return { assets: scenario.empty ? [] : assets }
+  }
   const globals = {
     ref,
     computed,
     ...i18nGlobals,
+    ...await releaseHelpers({ useState: (_key, init) => ref(init?.() ?? null), $fetch }),
     navigator: {
       userAgent: scenario.ua,
       userAgentData: scenario.platform ? { platform: scenario.platform } : undefined
     },
     onMounted: callback => { mounted = callback },
-    $fetch: async (url) => {
-      calls++
-      assert.equal(url, 'https://api.github.com/repos/4sllan/nevoa/releases/latest')
-      if (scenario.fail) throw new Error('Simulated offline')
-      return { assets: scenario.empty ? [] : assets }
-    }
+    $fetch
   }
   const state = await setupScript(downloadPath, globals, '{ label, to, external }')
   assert.equal(state.label.value, 'Ver releases', 'SSR label')
