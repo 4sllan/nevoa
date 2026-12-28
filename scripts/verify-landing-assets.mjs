@@ -47,6 +47,6 @@ for (const baseURL of ['/', '/nevoa/']) {
   const footerLogo = runInNewContext(`${footerScript}\nlogoSrc`, globals)
   assert.equal(footerLogo, `${baseURL}logotipo-nevoa.svg`)
   await runInNewContext(`(async () => {${appScript}})()`, globals)
-  assert.equal(head.link.find(link => link.rel === 'icon').href, `${baseURL}favicon.ico`)
+  assert.equal(head.link.find(link => link.rel === 'icon').href, `${baseURL}favicon.svg`)
   console.log(`Assets ${baseURL}: header logo, footer logo and favicon paths passed.`)
 }

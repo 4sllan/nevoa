@@ -1,4 +1,50 @@
 {
+  "auth": {
+    "signup": "Inscrever-se",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "voce{'@'}exemplo.com",
+    "passwordLabel": "Senha",
+    "passwordPlaceholder": "••••••••",
+    "confirmPasswordLabel": "Confirmar senha",
+    "showPassword": "Exibir senha",
+    "hidePassword": "Ocultar senha",
+    "forgotPassword": "Esqueci minha senha",
+    "backToSite": "Voltar ao site",
+    "separator": "ou continue com",
+    "providers": {
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "github": "GitHub"
+    },
+    "signupTitle": "Crie sua conta",
+    "signupSubtitle": "Cadastre-se para usar o Nevoa no seu desktop.",
+    "signupSubmit": "Criar conta",
+    "signupSuccessTitle": "Confirme seu e-mail",
+    "signupSuccessText": "Enviamos um link de confirmação para {email}. Depois de confirmar, entre no app Nevoa.",
+    "recoveryTitle": "Recuperar senha",
+    "recoverySubtitle": "Informe seu e-mail para receber o link de redefinição.",
+    "recoverySubmit": "Enviar link",
+    "recoverySentTitle": "Verifique seu e-mail",
+    "recoverySentText": "Se o e-mail estiver cadastrado, enviamos um link para redefinir sua senha.",
+    "resetTitle": "Redefinir senha",
+    "resetSubtitle": "Defina uma nova senha para sua conta.",
+    "resetSubmit": "Salvar nova senha",
+    "resetSuccessTitle": "Senha redefinida",
+    "resetSuccessText": "Sua senha foi atualizada. Abra o app Nevoa para entrar.",
+    "expiredTitle": "Link expirado",
+    "expiredText": "Este link é inválido ou expirou. Solicite uma nova redefinição de senha.",
+    "requestNewLink": "Solicitar nova redefinição",
+    "callbackWorking": "Finalizando…",
+    "confirmTitle": "Conta confirmada",
+    "confirmText": "Seu e-mail foi confirmado. Abra o app Nevoa para entrar.",
+    "errors": {
+      "required": "Campo obrigatório",
+      "email": "Informe um e-mail válido",
+      "passwordMin": "A senha deve ter pelo menos {min} caracteres",
+      "passwordMismatch": "As senhas não coincidem",
+      "generic": "Não foi possível concluir. Tente novamente."
+    }
+  },
   "landing": {
     "hero": {
       "badge": "Versão {tag} disponível",

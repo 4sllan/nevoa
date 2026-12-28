@@ -1,4 +1,50 @@
 {
+  "auth": {
+    "signup": "Regístrate",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "tu{'@'}ejemplo.com",
+    "passwordLabel": "Contraseña",
+    "passwordPlaceholder": "••••••••",
+    "confirmPasswordLabel": "Confirmar contraseña",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "forgotPassword": "Olvidé mi contraseña",
+    "backToSite": "Volver al sitio",
+    "separator": "o continúa con",
+    "providers": {
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "github": "GitHub"
+    },
+    "signupTitle": "Crea tu cuenta",
+    "signupSubtitle": "Regístrate para usar Nevoa en tu escritorio.",
+    "signupSubmit": "Crear cuenta",
+    "signupSuccessTitle": "Revisa tu correo",
+    "signupSuccessText": "Enviamos un enlace de confirmación a {email}. Después de confirmar, inicia sesión en la app Nevoa.",
+    "recoveryTitle": "Recuperar contraseña",
+    "recoverySubtitle": "Ingresa tu correo para recibir el enlace de restablecimiento.",
+    "recoverySubmit": "Enviar enlace",
+    "recoverySentTitle": "Revisa tu correo",
+    "recoverySentText": "Si el correo está registrado, enviamos un enlace para restablecer tu contraseña.",
+    "resetTitle": "Restablecer contraseña",
+    "resetSubtitle": "Define una nueva contraseña para tu cuenta.",
+    "resetSubmit": "Guardar nueva contraseña",
+    "resetSuccessTitle": "Contraseña actualizada",
+    "resetSuccessText": "Tu contraseña fue actualizada. Abre la app Nevoa para entrar.",
+    "expiredTitle": "Enlace expirado",
+    "expiredText": "Este enlace es inválido o expiró. Solicita un nuevo restablecimiento.",
+    "requestNewLink": "Solicitar nuevo restablecimiento",
+    "callbackWorking": "Finalizando…",
+    "confirmTitle": "Cuenta confirmada",
+    "confirmText": "Tu correo fue confirmado. Abre la app Nevoa para entrar.",
+    "errors": {
+      "required": "Campo obligatorio",
+      "email": "Ingresa un correo válido",
+      "passwordMin": "La contraseña debe tener al menos {min} caracteres",
+      "passwordMismatch": "Las contraseñas no coinciden",
+      "generic": "No se pudo completar. Inténtalo de nuevo."
+    }
+  },
   "landing": {
     "hero": {
       "badge": "Versión {tag} disponible",

@@ -43,6 +43,7 @@ const logoSrc = `${useRuntimeConfig().app.baseURL}logotipo-nevoa.svg`
         <nav aria-labelledby="footer-platform">
           <h2 id="footer-platform">{{ t('footer.platform') }}</h2>
           <ul>
+            <li><NuxtLinkLocale to="/inscricao">{{ t('auth.signup') }}</NuxtLinkLocale></li>
             <li><NuxtLinkLocale to="/releases">{{ t('footer.features') }}</NuxtLinkLocale></li>
             <li><span class="footer-pending">{{ t('footer.security') }} <small>{{ t('footer.comingSoon') }}</small></span></li>
             <li><span class="footer-pending">{{ t('footer.pricing') }} <small>{{ t('footer.comingSoon') }}</small></span></li>

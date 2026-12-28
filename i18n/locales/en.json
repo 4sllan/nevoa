@@ -1,4 +1,50 @@
 {
+  "auth": {
+    "signup": "Sign up",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "you{'@'}example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "••••••••",
+    "confirmPasswordLabel": "Confirm password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "forgotPassword": "Forgot my password",
+    "backToSite": "Back to site",
+    "separator": "or continue with",
+    "providers": {
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "github": "GitHub"
+    },
+    "signupTitle": "Create your account",
+    "signupSubtitle": "Sign up to use Nevoa on your desktop.",
+    "signupSubmit": "Create account",
+    "signupSuccessTitle": "Check your e-mail",
+    "signupSuccessText": "We sent a confirmation link to {email}. After confirming, sign in on the Nevoa app.",
+    "recoveryTitle": "Recover password",
+    "recoverySubtitle": "Enter your e-mail to receive the reset link.",
+    "recoverySubmit": "Send link",
+    "recoverySentTitle": "Check your e-mail",
+    "recoverySentText": "If the e-mail is registered, we sent a link to reset your password.",
+    "resetTitle": "Reset password",
+    "resetSubtitle": "Set a new password for your account.",
+    "resetSubmit": "Save new password",
+    "resetSuccessTitle": "Password updated",
+    "resetSuccessText": "Your password was updated. Open the Nevoa app to sign in.",
+    "expiredTitle": "Link expired",
+    "expiredText": "This link is invalid or expired. Request a new password reset.",
+    "requestNewLink": "Request a new reset",
+    "callbackWorking": "Finishing up…",
+    "confirmTitle": "Account confirmed",
+    "confirmText": "Your e-mail was confirmed. Open the Nevoa app to sign in.",
+    "errors": {
+      "required": "Required field",
+      "email": "Enter a valid e-mail",
+      "passwordMin": "Password must be at least {min} characters",
+      "passwordMismatch": "Passwords don't match",
+      "generic": "Could not complete. Please try again."
+    }
+  },
   "landing": {
     "hero": {
       "badge": "Version {tag} available",

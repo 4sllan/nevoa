@@ -8,6 +8,11 @@ const route = useRoute()
 const { locale } = useI18n()
 const localePath = useLocalePath()
 const isLanding = computed(() => route.path === '/')
+const authPaths = ['/inscricao', '/recuperar-senha', '/redefinir-senha', '/auth/callback']
+const isAuth = computed(() => {
+  const path = route.path.replace(/^\/(en|es)(?=\/|$)/, '')
+  return authPaths.some(p => path === p || path.startsWith(`${p}/`))
+})
 
 const uiLocales = { pt: uiPtBr, en: uiEn, es: uiEs }
 const uiLocale = computed(() => uiLocales[locale.value as keyof typeof uiLocales] ?? uiPtBr)
@@ -78,6 +83,7 @@ provide('navigation', navigation)
     <NuxtRouteAnnouncer />
 
     <AppHeader
+      v-if="!isAuth"
       :show-search="!isLanding"
       :class="{ 'landing-header': isLanding }"
     />
@@ -88,7 +94,7 @@ provide('navigation', navigation)
       </NuxtLayout>
     </UMain>
 
-    <LandingFooter />
+    <LandingFooter v-if="!isAuth" />
 
     <ClientOnly>
       <LazyUContentSearch

@@ -9,6 +9,8 @@ withDefaults(defineProps<{
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
+const { t } = useI18n()
+const localePath = useLocalePath()
 const { header } = useAppConfig()
 </script>
 
@@ -37,6 +39,12 @@ const { header } = useAppConfig()
 
       <UColorModeButton v-if="header?.colorMode" />
 
+      <UButton
+        :to="localePath('/inscricao')"
+        :label="t('auth.signup')"
+        class="hidden lg:inline-flex"
+      />
+
       <template v-if="header?.links">
         <UButton
           v-for="(link, index) of header.links"
@@ -50,6 +58,12 @@ const { header } = useAppConfig()
       <UContentNavigation
         highlight
         :navigation="navigation"
+      />
+      <UButton
+        :to="localePath('/inscricao')"
+        :label="t('auth.signup')"
+        block
+        class="mt-4"
       />
     </template>
   </UHeader>

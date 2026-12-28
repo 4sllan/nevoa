@@ -1,0 +1,341 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
+
+/* Tokens do Design System do nevoa-app (subconjunto das telas de auth),
+   escopados em .nv-theme-scope para nao vazar para o restante do site. */
+.nv-theme-scope {
+  --nv-bg: #141518;
+  --nv-bg-secondary: #17181c;
+  --nv-surface: #222329;
+  --nv-surface-deep: #16171b;
+  --nv-surface-raised: #24252a;
+  --nv-field-bg: var(--nv-bg);
+  --nv-border: rgb(255 255 255 / 10%);
+  --nv-border-control: #737b8c;
+  --nv-border-hover: #9ca3af;
+  --nv-text: #ffffff;
+  --nv-text-on-primary: #ffffff;
+  --nv-text-secondary: #9ca3af;
+  --nv-text-disabled: #6b7280;
+  --nv-text-placeholder: #9ca3af;
+  --nv-primary-active: #6500a8;
+  --nv-secondary: #c084fc;
+  --nv-secondary-hover: #d8b4fe;
+  --nv-focus: #c084fc;
+  --nv-hover: rgb(255 255 255 / 5%);
+  --nv-active: rgb(255 255 255 / 10%);
+  --nv-success: #4ade80;
+  --nv-warning: #fbbf24;
+  --nv-error: #f87171;
+  --nv-info: #60a5fa;
+  --nv-success-bg: rgb(74 222 128 / 12%);
+  --nv-warning-bg: rgb(251 191 36 / 12%);
+  --nv-error-bg: rgb(248 113 113 / 12%);
+  --nv-info-bg: rgb(96 165 250 / 12%);
+  --nv-success-border: rgb(74 222 128 / 45%);
+  --nv-warning-border: rgb(251 191 36 / 45%);
+  --nv-error-border: rgb(248 113 113 / 45%);
+  --nv-info-border: rgb(96 165 250 / 45%);
+  --nv-login-error-focus-shadow: 0 0 0 1px rgb(248 113 113 / 20%);
+  --nv-gradient-primary: linear-gradient(135deg, #7100bc, #9333ea);
+  --nv-gradient-primary-hover: linear-gradient(135deg, #7e00d2, #a042f5);
+  --nv-gradient-surface: linear-gradient(180deg, rgb(34 35 41 / 96%), rgb(22 23 27 / 98%));
+  --nv-gradient-ambient: radial-gradient(
+    ellipse at 50% 100%,
+    rgb(113 0 188 / 18%),
+    transparent 70%
+  );
+  --nv-text-xs: 0.75rem;
+  --nv-text-sm: 0.875rem;
+  --nv-text-xl: 1.375rem;
+  --nv-weight-semibold: 600;
+  --nv-weight-bold: 700;
+  --nv-leading-ui: 1.5;
+  --nv-space-1: 0.25rem;
+  --nv-space-2: 0.5rem;
+  --nv-space-3: 0.75rem;
+  --nv-space-4: 1rem;
+  --nv-space-6: 1.5rem;
+  --nv-space-7: 1.75rem;
+  --nv-space-8: 2rem;
+  --nv-radius-md: 0.5rem;
+  --nv-radius-xl: 1rem;
+  --nv-control-height: 2.75rem;
+  --nv-auth-max: 26.25rem;
+  --nv-shadow-card: 0 25px 50px -12px rgb(0 0 0 / 70%);
+  --nv-shadow-primary: 0 4px 14px rgb(113 0 188 / 40%);
+  --nv-focus-ring: 0 0 0 2px var(--nv-bg), 0 0 0 4px var(--nv-focus);
+  --nv-duration-fast: 150ms;
+  --nv-duration-normal: 200ms;
+  --nv-ease: cubic-bezier(0.2, 0, 0, 1);
+  --nv-font: 'Roboto', sans-serif;
+
+  color-scheme: dark;
+  color: var(--nv-text);
+  font-family: var(--nv-font);
+}
+
+[data-nv-theme='light'] .nv-theme-scope {
+  --nv-bg: #f4f5f8;
+  --nv-bg-secondary: #ffffff;
+  --nv-surface: #ffffff;
+  --nv-surface-deep: #f8f9fc;
+  --nv-surface-raised: #eceff5;
+  --nv-field-bg: #ffffff;
+  --nv-border: rgb(24 25 34 / 12%);
+  --nv-border-control: #737b8c;
+  --nv-border-hover: #525968;
+  --nv-text: #181922;
+  --nv-text-secondary: #525968;
+  --nv-text-disabled: #808797;
+  --nv-text-placeholder: #6b7280;
+  --nv-secondary: #7100bc;
+  --nv-secondary-hover: #6500a8;
+  --nv-focus: #7100bc;
+  --nv-hover: rgb(24 25 34 / 5%);
+  --nv-active: rgb(24 25 34 / 10%);
+  --nv-success: #15803d;
+  --nv-warning: #a16207;
+  --nv-error: #b91c1c;
+  --nv-info: #1d4ed8;
+  --nv-success-bg: rgb(21 128 61 / 12%);
+  --nv-warning-bg: rgb(161 98 7 / 12%);
+  --nv-error-bg: rgb(185 28 28 / 12%);
+  --nv-info-bg: rgb(29 78 216 / 12%);
+  --nv-success-border: rgb(21 128 61 / 45%);
+  --nv-warning-border: rgb(161 98 7 / 45%);
+  --nv-error-border: rgb(185 28 28 / 45%);
+  --nv-info-border: rgb(29 78 216 / 45%);
+  --nv-gradient-surface: linear-gradient(180deg, #ffffff, #f8f9fc);
+  --nv-gradient-ambient: radial-gradient(ellipse at 50% 100%, rgb(113 0 188 / 4%), transparent 70%);
+  --nv-shadow-card: 0 25px 50px -12px rgb(24 25 34 / 14%);
+  --nv-shadow-primary: 0 4px 14px rgb(113 0 188 / 16%);
+  --nv-login-error-focus-shadow: 0 0 0 1px rgb(185 28 28 / 20%);
+
+  color-scheme: light;
+}
+
+/* Enquadramento compartilhado das telas nao autenticadas. */
+.nv-auth-page {
+  display: flex;
+  width: 100%;
+  min-height: 100dvh;
+  flex: 1 1 0%;
+  flex-direction: column;
+  overflow-x: hidden;
+  padding: 0;
+  background: var(--nv-bg);
+  color: var(--nv-text);
+  font-family: var(--nv-font);
+  scrollbar-width: thin;
+  scrollbar-color: var(--nv-border-control) transparent;
+}
+
+.nv-auth-content {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-height: 100dvh;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--nv-space-6);
+  background: var(--nv-gradient-ambient);
+}
+
+/* Campos, erros, links e botao primario das telas de auth. */
+.nv-theme-scope .nv-login-form {
+  display: grid;
+  gap: var(--nv-space-4);
+}
+
+.nv-theme-scope .nv-login-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--nv-text-secondary);
+  font-size: var(--nv-text-xs);
+  font-weight: var(--nv-weight-semibold);
+  line-height: var(--nv-leading-ui);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nv-theme-scope .nv-login-field {
+  position: relative;
+  width: 100%;
+}
+
+.nv-theme-scope .nv-login-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--nv-control-height);
+  padding: 10px 14px;
+  border: 1px solid var(--nv-border-control);
+  border-radius: var(--nv-radius-md);
+  outline: none;
+  background: var(--nv-field-bg);
+  color: var(--nv-text);
+  font-size: inherit;
+  line-height: inherit;
+  transition:
+    border-color var(--nv-duration-normal) var(--nv-ease),
+    box-shadow var(--nv-duration-normal) var(--nv-ease);
+}
+
+.nv-theme-scope .nv-login-input::placeholder {
+  color: var(--nv-text-placeholder);
+  opacity: 1;
+}
+
+.nv-theme-scope .nv-login-input:hover {
+  border-color: var(--nv-border-hover);
+}
+
+.nv-theme-scope .nv-login-input:focus {
+  border-color: #8b28d6;
+  box-shadow: 0 0 0 1px rgb(139 40 214 / 25%);
+}
+
+.nv-theme-scope .nv-login-input.nv-login-input-error {
+  border-color: var(--nv-error);
+}
+
+.nv-theme-scope .nv-login-input.nv-login-input-error:focus {
+  box-shadow: var(--nv-login-error-focus-shadow);
+}
+
+.nv-theme-scope .nv-login-password {
+  padding-right: var(--nv-control-height);
+}
+
+.nv-theme-scope .nv-login-eye {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  width: var(--nv-control-height);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--nv-radius-md);
+  background: transparent;
+  color: var(--nv-text-secondary);
+  cursor: pointer;
+  transition: color var(--nv-duration-fast) var(--nv-ease);
+}
+
+.nv-theme-scope .nv-login-eye:hover {
+  color: var(--nv-text);
+}
+
+.nv-theme-scope .nv-login-error {
+  margin: 6px 0 0;
+  color: var(--nv-error);
+  font-size: var(--nv-text-xs);
+  font-weight: var(--nv-weight-semibold);
+  line-height: var(--nv-leading-ui);
+}
+
+.nv-theme-scope .nv-login-actions {
+  display: grid;
+  gap: var(--nv-space-2);
+}
+
+.nv-theme-scope .nv-login-recovery {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nv-theme-scope .nv-login-link {
+  display: inline-flex;
+  min-height: var(--nv-control-height);
+  align-items: center;
+  border-radius: var(--nv-radius-md);
+  color: var(--nv-secondary);
+  font-size: var(--nv-text-xs);
+  font-weight: var(--nv-weight-semibold);
+  line-height: var(--nv-leading-ui);
+  text-decoration: none;
+  transition: color var(--nv-duration-fast) var(--nv-ease);
+}
+
+.nv-theme-scope .nv-login-link:hover {
+  color: var(--nv-secondary-hover);
+  text-decoration: underline;
+}
+
+.nv-theme-scope .nv-login-button {
+  display: flex;
+  width: 100%;
+  min-height: var(--nv-control-height);
+  align-items: center;
+  justify-content: center;
+  gap: var(--nv-space-2);
+  padding: 10px var(--nv-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--nv-radius-md);
+  color: var(--nv-text);
+  font-size: inherit;
+  font-weight: var(--nv-weight-semibold);
+  line-height: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--nv-duration-fast) var(--nv-ease),
+    border-color var(--nv-duration-fast) var(--nv-ease),
+    box-shadow var(--nv-duration-normal) var(--nv-ease);
+}
+
+.nv-theme-scope .nv-login-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.nv-theme-scope .nv-login-primary {
+  background: var(--nv-gradient-primary);
+  color: var(--nv-text-on-primary);
+  box-shadow: var(--nv-shadow-primary);
+}
+
+.nv-theme-scope .nv-login-primary:hover:not(:disabled) {
+  background: var(--nv-gradient-primary-hover);
+}
+
+.nv-theme-scope .nv-login-primary:active:not(:disabled) {
+  background: var(--nv-primary-active);
+  box-shadow: none;
+}
+
+.nv-theme-scope .nv-login-button:focus-visible,
+.nv-theme-scope .nv-login-eye:focus-visible,
+.nv-theme-scope .nv-login-link:focus-visible {
+  outline: none;
+  box-shadow: var(--nv-focus-ring);
+}
+
+.nv-theme-scope .nv-login-notice {
+  margin: var(--nv-space-4) 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--nv-success-border);
+  border-radius: var(--nv-radius-md);
+  background: var(--nv-success-bg);
+  color: var(--nv-success);
+  font-size: var(--nv-text-sm);
+  line-height: var(--nv-leading-ui);
+  overflow-wrap: anywhere;
+}
+
+.nv-theme-scope .nv-login-notice.nv-login-notice-error {
+  border-color: var(--nv-error-border);
+  background: var(--nv-error-bg);
+  color: var(--nv-error);
+}
+
+.nv-theme-scope input:-webkit-autofill,
+.nv-theme-scope input:-webkit-autofill:hover,
+.nv-theme-scope input:-webkit-autofill:focus,
+.nv-theme-scope input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--nv-field-bg) inset !important;
+  -webkit-text-fill-color: var(--nv-text) !important;
+  caret-color: var(--nv-text) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}

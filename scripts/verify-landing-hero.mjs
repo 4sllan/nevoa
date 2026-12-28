@@ -122,11 +122,14 @@ for (const scenario of scenarios) {
     ref,
     computed,
     ...i18nGlobals,
-    ...await releaseHelpers({ useState: (_key, init) => ref(init?.() ?? null), $fetch }),
-    navigator: {
-      userAgent: scenario.ua,
-      userAgentData: scenario.platform ? { platform: scenario.platform } : undefined
-    },
+    ...await releaseHelpers({
+      useState: (_key, init) => ref(init?.() ?? null),
+      $fetch,
+      navigator: {
+        userAgent: scenario.ua,
+        userAgentData: scenario.platform ? { platform: scenario.platform } : undefined
+      }
+    }),
     onMounted: callback => { mounted = callback },
     $fetch
   }

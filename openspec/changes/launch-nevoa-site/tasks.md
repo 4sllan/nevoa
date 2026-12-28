@@ -10,16 +10,16 @@
 
 ## 2. Downloads a partir de 4sllan/nevoa
 
-- [ ] 2.1 Criar composable `useNevoaRelease()` (ou constante compartilhada) com a origem `api.github.com/repos/4sllan/nevoa` e `github.com/4sllan/nevoa/releases`; verificar que nenhum arquivo referencia `4sllan/Prosa` via `rg -i "4sllan/prosa"`
-- [ ] 2.2 Atualizar `DownloadButton.vue`, `DownloadLinks.vue` e `content/*/2.download.md` para usar a origem do Nevoa; verificar que o botao detecta plataforma e o fallback leva a releases do Nevoa
-- [ ] 2.3 Atualizar links restantes de marca (releases page, toc links, footer) em `app.config.ts`; verificar manualmente cada link
+- [x] 2.1 Criar composable `useNevoaRelease()` (ou constante compartilhada) com a origem `api.github.com/repos/4sllan/nevoa` e `github.com/4sllan/nevoa/releases`; verificar que nenhum arquivo referencia `4sllan/Prosa` via `rg -i "4sllan/prosa"`
+- [x] 2.2 Atualizar `DownloadButton.vue`, `DownloadLinks.vue` e `content/*/2.download.md` para usar a origem do Nevoa; verificar que o botao detecta plataforma e o fallback leva a releases do Nevoa
+- [x] 2.3 Atualizar links restantes de marca (releases page, toc links, footer) em `app.config.ts`; verificar manualmente cada link
 
 ## 3. Base de autenticacao Supabase
 
-- [ ] 3.1 Adicionar `@supabase/supabase-js` como dependencia e rodar `pnpm install`; verificar import sem erro
-- [ ] 3.2 Mapear `runtimeConfig.public.supabaseUrl`/`supabasePublishableKey` em `nuxt.config.ts` a partir das variaveis do `.env`; verificar valores acessiveis no cliente
-- [ ] 3.3 Criar composable `useSupabase()` com `createClient` lazy; verificar instancia unica no client
-- [ ] 3.4 Adicionar tokens `--nv-*` do Design System do nevoa-app (subconjunto das telas de auth) em CSS escopado das telas de autenticacao; verificar nao vazamento de estilos para o restante do site
+- [x] 3.1 Adicionar `@supabase/supabase-js` como dependencia e rodar `pnpm install`; verificar import sem erro
+- [x] 3.2 Mapear `runtimeConfig.public.supabaseUrl`/`supabasePublishableKey` em `nuxt.config.ts` a partir das variaveis do `.env`; verificar valores acessiveis no cliente
+- [x] 3.3 Criar composable `useSupabase()` com `createClient` lazy; verificar instancia unica no client
+- [x] 3.4 Adicionar tokens `--nv-*` do Design System do nevoa-app (subconjunto das telas de auth) em CSS escopado das telas de autenticacao; verificar nao vazamento de estilos para o restante do site
 
 ## 4. Telas de autenticacao
 
