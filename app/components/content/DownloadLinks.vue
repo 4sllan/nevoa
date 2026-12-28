@@ -1,35 +1,20 @@
 <script setup lang="ts">
-interface ReleaseAsset {
-  name: string
-  browser_download_url: string
-  size: number
-}
-
-interface Release {
-  tag_name: string
-  html_url: string
-  assets: ReleaseAsset[]
-}
-
 const { t } = useI18n()
 
-const platforms = [
-  { name: 'macOS', icon: 'i-simple-icons-apple', patterns: [/\.dmg$/i, /mac.*\.zip$/i] },
-  { name: 'Windows', icon: 'i-simple-icons-windows', patterns: [/\.exe$/i, /\.msi$/i] },
-  { name: 'Linux', icon: 'i-simple-icons-linux', patterns: [/\.appimage$/i, /\.deb$/i, /\.rpm$/i] }
+const platforms: { name: string, icon: string, platform: NevoaPlatform }[] = [
+  { name: 'macOS', icon: 'i-simple-icons-apple', platform: 'mac' },
+  { name: 'Windows', icon: 'i-simple-icons-windows', platform: 'windows' },
+  { name: 'Linux', icon: 'i-simple-icons-linux', platform: 'linux' }
 ]
 
-const release = ref<Release | null>(null)
+const release = useNevoaRelease()
 const failed = ref(false)
 
 const downloads = computed(() => {
   if (!release.value) return []
-  return platforms.flatMap(({ name, icon, patterns }) => {
-    for (const pattern of patterns) {
-      const asset = release.value!.assets?.find(a => pattern.test(a.name))
-      if (asset) return [{ platform: name, icon, asset }]
-    }
-    return []
+  return platforms.flatMap(({ name, icon, platform }) => {
+    const asset = findNevoaAsset(release.value!, platform)
+    return asset ? [{ platform: name, icon, asset }] : []
   })
 })
 
@@ -41,13 +26,7 @@ function formatSize(bytes: number): string {
 }
 
 onMounted(async () => {
-  try {
-    release.value = await $fetch<Release>(
-      'https://api.github.com/repos/4sllan/nevoa/releases/latest'
-    )
-  } catch {
-    failed.value = true
-  }
+  failed.value = !(await fetchNevoaLatestRelease())
 })
 </script>
 
@@ -89,7 +68,7 @@ onMounted(async () => {
 
     <UButton
       v-else
-      :to="failed ? 'https://github.com/4sllan/nevoa/releases' : 'https://github.com/4sllan/nevoa/releases/latest'"
+      :to="failed ? NEVOA_RELEASES_URL : NEVOA_LATEST_RELEASE_URL"
       target="_blank"
       variant="outline"
       color="neutral"
