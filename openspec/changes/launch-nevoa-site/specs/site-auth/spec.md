@@ -111,6 +111,21 @@ nevoa-app.
 - **WHEN** o visitante esta na pagina de recuperacao ou redefinicao
 - **THEN** ha caminho de retorno para a inscricao e para a pagina inicial
 
+### Requirement: Retorno ao aplicativo apos cadastro
+
+Os estados de sucesso da inscricao SHALL oferecer a acao "Voltar ao app"
+apontando para o deep-link `nevoa://auth/signup`. O tratamento do protocolo
+`nevoa://` e responsabilidade do nevoa-app; sem o app instalado, o link nao
+abre nada e o site nao quebra.
+
+#### Scenario: Cadastro concluido no site
+
+- **WHEN** a inscricao termina em estado de sucesso (e-mail de confirmacao
+  enviado ou OAuth concluido)
+- **THEN** o card exibe um botao "Voltar ao app" com destino
+  `nevoa://auth/signup`
+- **AND** o retorno ao site permanece disponivel
+
 ### Requirement: Configuracao publica e segredos
 
 O site SHALL usar apenas a configuracao publica do Firebase (apiKey,

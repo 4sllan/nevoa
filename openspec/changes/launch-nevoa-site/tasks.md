@@ -30,20 +30,21 @@
 - [x] 4.5 Criar `/auth/callback` roteando retornos de confirmacao, recovery e OAuth para as telas corretas; verificar os tres fluxos de retorno
 - [x] 4.6 Adicionar link Inscrever-se no `AppHeader.vue`; adicionar links cruzados (inscricao ↔ recuperar-senha, voltar ao site); verificar navegacao
 - [x] 4.7 Adicionar traducoes das telas de auth em `i18n/locales/{pt,en,es}.json`; verificar as 3 locales renderizando completas
+- [x] 4.8 Adicionar acao "Voltar ao app" (`nevoa://auth/signup`) nos estados de sucesso da inscricao via prop `appLink` do `AuthCard`; verificar link renderizado apenas pos-cadastro
 
 ## 5. Configuracao Firebase e validacao
 
-- [ ] 5.1 Autorizar o dominio `4sllan.github.io` no Firebase Authentication e apontar as action URLs/templates de e-mail (verificacao e redefinicao) para as rotas do site; verificar e-mails retornando ao site
-- [ ] 5.2 Habilitar provedores Google, Microsoft e GitHub no Firebase Authentication; verificar cada botao da inscricao
-- [ ] 5.3 Garantir `pnpm generate` servindo rotas de auth em hosting estatico (prerender ou fallback 404); verificar link de e-mail abrindo corretamente na build gerada
-- [ ] 5.4 Verificar que nenhum segredo esta no bundle: `rg -i "service_role|private_key" .output/public` retorna vazio
+- [x] 5.1 Autorizar o dominio `4sllan.github.io` no Firebase Authentication e apontar as action URLs/templates de e-mail (verificacao e redefinicao) para as rotas do site; verificar e-mails retornando ao site — dominio autorizado; verificacao e reset reais enviados em producao com `continueUrl` → `/auth/callback`
+- [x] 5.2 Habilitar provedores Google, Microsoft e GitHub no Firebase Authentication; verificar cada botao da inscricao — habilitados no console (confirmado pelo usuario)
+- [x] 5.3 Garantir `pnpm generate` servindo rotas de auth em hosting estatico (prerender ou fallback 404); verificar link de e-mail abrindo corretamente na build gerada — rotas em `nitro.prerender`; `/inscricao`, `/recuperar-senha` e `/auth/callback` verificadas em producao
+- [x] 5.4 Verificar que nenhum segredo esta no bundle: `rg -i "service_role|private_key" .output/public` retorna vazio
 
 ## 6. Arte do hero e limpeza
 
-- [ ] 6.1 Gerar imagem de alta fidelidade do hero do Nevoa em `openspec/changes/launch-nevoa-site/design/` e obter aprovacao do usuario antes de virar asset; verificar imagem aprovada registrada
-- [ ] 6.2 Substituir a arte de chat do `LandingHero.vue`/assets pelo visual aprovado do Nevoa; verificar hero final na pagina inicial
-- [ ] 6.3 Remover `openspec/changes/redesign-login` (referencia temporaria do nevoa-app); verificar `openspec list` sem a referencia
-- [ ] 6.4 Rodar `npx openspec validate --all` e `pnpm dev` final; verificar specs validas e site funcionando
+- [x] 6.1 Selecionar screenshots reais das telas do nevoa-app (request editor, projetos, organizacoes) e obter aprovacao do usuario antes de virar asset; verificar imagens aprovadas em `public/screenshots/`
+- [x] 6.2 Substituir a arte de chat do `LandingHero.vue`/assets pelos screenshots aprovados do Nevoa; verificar hero final na pagina inicial
+- [x] 6.3 Remover `openspec/changes/redesign-login` (referencia temporaria do nevoa-app); verificar `openspec list` sem a referencia
+- [x] 6.4 Rodar `npx openspec validate --all` e `pnpm dev` final; verificar specs validas e site funcionando
 
 ## Workflow follow-up
 

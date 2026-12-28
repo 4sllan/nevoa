@@ -31,7 +31,8 @@ somente com configuracao publica no cliente.
 - Area logada, perfil, login ou console no site: pos-cadastro mostra estado
   confirmado e orienta a abrir o app; login e sessao navegavel ficam no
   nevoa-app.
-- Migracao do nevoa-app para Supabase (outro repo, etapa posterior).
+- Registro do protocolo `nevoa://` no Electron: tratado no change
+  `add-nevoa-deep-link` do nevoa-app; o site apenas emite o link.
 - Testes automatizados novos e pipelines de release.
 
 ## Decisions
@@ -93,11 +94,21 @@ duplicada em `DownloadButton`, `DownloadLinks` e conteudo).
 
 ### Arte do hero
 
-Gerar imagem de preview do app Nevoa (janela estilo IDE/API client, dark
-violeta) para substituir o mock de chat do Prosa; seguir o fluxo do projeto
-nevoa-app: imagem em `openspec/changes/launch-nevoa-site/design/` para
-aprovacao antes de virar asset em `public/` ou arte CSS da landing. Enquanto
-a imagem final nao e gerada/aprovada, o hero usa arte CSS equivalente.
+Usar screenshots reais das telas do nevoa-app (mockups de alta fidelidade ja
+existentes em `openspec/changes/*/design/` do nevoa-app) copiadas para
+`public/screenshots/` do site: request editor no hero, projetos e
+organizacoes nas features. Escolhido em vez de imagem gerada por refletir o
+produto real.
+
+### Deep-link `nevoa://` de retorno ao app
+
+Os estados de sucesso da inscricao oferecem a acao "Voltar ao app" apontando
+para `nevoa://auth/signup`, via prop `appLink` do `AuthCard.vue`. O site so
+emite esse unico URL, somente pos-cadastro; o contrato completo
+(`nevoa://auth/<fluxo>` e `nevoa://app/<rota>` com mapa host/path -> rota) e
+o registro do protocolo ficam no change `add-nevoa-deep-link` do nevoa-app.
+Sem o app instalado/protocolo registrado, o link nao abre nada e o site nao
+quebra.
 
 ## Risks / Trade-offs
 
@@ -105,8 +116,8 @@ a imagem final nao e gerada/aprovada, o hero usa arte CSS equivalente.
   confirmacao/recovery e OAuth quebram. → Mitigar com checklist de dashboard no `tasks.md` e
   documentacao no README/design.
 - Config do Firebase e publica por desenho; segredos server-side nunca
-  entram no site estatico. → `.env.example` mantem apenas as duas
-  variaveis publicas vazias.
+  entram no site estatico. → `.env.example` mantem apenas `FIREBASE_API_KEY`
+  vazia (override opcional; o default publico fica no codigo).
 - Divergencia entre layout do site e do app conforme o app evolui → aceito:
   o site replica o estado aprovado atual; evolucoes futuras seguem novas
   changes.
@@ -120,7 +131,7 @@ a imagem final nao e gerada/aprovada, o hero usa arte CSS equivalente.
 ## Migration Plan
 
 1. Rebranding + downloads (independente de auth; pode subir primeiro).
-2. Dependencia `@supabase/supabase-js`, composable, rotas e traducoes.
+2. Dependencia `firebase`, composable `useFirebaseAuth()`, rotas e traducoes.
 3. Configurar console Firebase (dominio autorizado, action URLs, provedores).
 4. Gerar/aprovar imagem do hero e logotipo; trocar assets.
 5. Remover `openspec/changes/redesign-login` ao final (referencia ja
